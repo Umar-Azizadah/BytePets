@@ -116,3 +116,15 @@ Why did my last prompt not go into the prompts.md?
 ```
 
 **Significant outcomes:** Acknowledged the missed logging step and added P-003 with its actual results and outstanding checks. Future task prompts should be recorded when work begins, with significant outcomes updated before the turn ends when possible.
+
+## P-005 — Complete the next unfinished roadmap step
+
+**Purpose:** Resume at the first unfinished roadmap item, maintain documentation and verify the work before advancing.
+
+**Actual prompt:**
+
+```text
+Proceed with the next unfinished step in the PART1_PLAN.md roadmap. Follow the established project instructions, maintain documentation, and verify the implementation with relevant tests.
+```
+
+**Significant outcomes:** Completed the unfinished Step 3 setup gate. The offline wrapper clean build and IntelliJ Maven test each passed with 1 JUnit test and no failures/errors. Loaded the project through Maven and corrected IntelliJ's inherited Java 27 SDK to the installed Temurin 25; confirmed importer/runner inheritance and wrapper selection. Visually verified the terminal-launched window and its successful shutdown, then launched a fresh window from IntelliJ, clicked Check setup, observed the changed message and closed it with BUILD SUCCESS. Updated setup instructions, verification results and roadmap status; Step 4 is next. No gameplay code or premature initial-implementation tag was added.

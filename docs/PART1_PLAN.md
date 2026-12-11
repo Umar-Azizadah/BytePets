@@ -1,10 +1,10 @@
 # BytePets — Part 1 plan
 
-Status: plan accepted with revisions ; those revisions are incorporated below. Application implementation has not begun. A local Git repository exists, with no tracked files at the time of this revision.
+Status: approved plan with revisions incorporated. Steps 1–3 are complete. The Maven/JavaFX/JUnit baseline is committed, and its setup verification is documented. Step 4 (adoption and invariant-enforcing Pet rules) is next; gameplay implementation has not begun.
 
 ## 1. Assignment requirements and their evidence
 
-Source: `assignment/CS_2026_Final.docx`, sections “Part 1 — Monolith Application” and “Submission and Video Requirements.” This document treats the assignment as a source of project requirements; the user has approved the overall plan with the revisions incorporated here. This revision task changes planning and repository guidance only.
+Source: `assignment/CS_2026_Final.docx`, sections “Part 1 — Monolith Application” and “Submission and Video Requirements.” This document treats the assignment as a source of project requirements; the user has approved the overall plan with the revisions incorporated here. Current progress is recorded in Section 10 and docs/testing.md.
 
 | Professor's requirement                                                            | Planned evidence                                                              | Completion condition                                                                                                                               |
 | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -230,7 +230,7 @@ Prompt log format: actual prompt text, a brief purpose and significant outcomes 
 
 ## 9. GitHub and refactoring evidence
 
-A local Git repository now exists with no tracked files. The root `.gitignore` excludes the professor's original `docs/assignment/CS_2026_Final.docx` (local reference only), generated build files, IDE files and local saves. Before the first public push, verify the assignment is untracked and absent from history; ignoring alone would not remove an already tracked file. Connect the intended GitHub repository when its destination is known. Do not commit `target/`, IDE workspace data, local saves or credentials. Commit Maven build metadata, sources, test fixtures and documentation. A Maven wrapper is optional convenience, not a new runtime dependency.
+The Git repository contains the approved planning and build-baseline commits and has an origin remote for BytePets. The root `.gitignore` excludes the professor's original `docs/assignment/CS_2026_Final.docx` (local reference only), generated build files, IDE files and local saves. Before the first public push, verify the assignment is untracked and absent from history; ignoring alone would not remove an already tracked file. The configured origin is https://github.com/Umar-Azizadah/BytePets; its presence does not by itself prove changes have been pushed. Do not commit `target/`, IDE workspace data, local saves or credentials. Commit Maven build metadata, sources, test fixtures and documentation. A Maven wrapper is optional convenience, not a new runtime dependency.
 
 Recommended chronological commits:
 
@@ -254,6 +254,8 @@ The initial implementation will be preserved to demonstrate meaningful before-an
 Each refactoring entry: original issue → before commit/file → after commit/file → reason → behavior impact → relevant test evidence. `git diff part1-initial..part1-final` supports the explanation; tags alone do not explain the changes.
 
 ## 10. Development roadmap and approval gates
+
+Progress as of December 11, 2026: Steps 1–3 complete. The wrapper build and IntelliJ Maven test each passed with 1 JUnit test and no failures/errors. The setup window was visually verified, its button exercised in a fresh IntelliJ launch, and both terminal/IDE runs exited successfully after closing it. IntelliJ Project SDK, Maven importer and runner use Temurin 25; Maven home uses the wrapper. See `testing.md` for the observed results and `setup.md` for reproduction. Next: Step 4. No `part1-initial` tag yet; the complete gameplay application must exist first.
 
 1. Incorporate the accepted plan revisions and repository guidance. Then proceed to setup and implementation using the revised scope.
 2. Establish repository and short baseline docs. Check target machine, JDK and IntelliJ installation; select compatible supported Java/JavaFX/plugin versions at that time.

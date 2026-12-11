@@ -10,3 +10,13 @@
 - Preserve the first complete working implementation as `part1-initial`; make justified refactoring commits afterward and document before/after benefits before `part1-final`.
 - Keep the professor's original assignment document local and out of public Git history. Do not commit secrets, build output, IDE state or local saves.
 - Avoid new dependencies, custom installers, distribution packaging and features without a concrete need in the approved scope.
+
+## Development Efficiency
+
+- Do not revisit completed roadmap steps unless a blocking issue arises.
+- Prefer terminal commands over graphical computer control.
+- Do not perform redundant verification across multiple environments.
+- Update only documentation affected by the current task.
+- Keep implementation and verification proportional to the task.
+- Follow the explicitly requested roadmap step.
+- Avoid unnecessary exploration, tooling, and scope expansion.

@@ -2,7 +2,7 @@
 
 CS3560 final project, Part 1: a single-process JavaFX virtual pet application. Repository: [Umar-Azizadah/BytePets](https://github.com/Umar-Azizadah/BytePets).
 
-**Current stage:** approved plan and build baseline. The window checks JavaFX setup only; pet gameplay is not implemented yet.
+**Current stage:** roadmap Steps 1–3 complete: build baseline and JavaFX setup verified through PowerShell and IntelliJ. The window checks setup only; Step 4 (pet adoption and core rules) is next. Pet gameplay is not implemented yet.
 
 ## Windows quick start
 
