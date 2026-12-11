@@ -1,0 +1,18 @@
+
+/docs/assignment/CS_2026_Final.docx
+
+# Maven and Java build output
+target/
+*.class
+
+# IntelliJ local project files
+.idea/
+*.iml
+out/
+
+# Local saves and machine-specific files
+.bytepets/
+.env
+.env.local
+Thumbs.db
+.DS_Store

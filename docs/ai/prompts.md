@@ -1,0 +1,94 @@
+# Actual AI prompt log
+
+This log records actual instructions, not hypothetical examples.  Add code-generation, debugging and refactoring prompts as development occurs.
+
+## P-001 — Part 1 planning
+
+**Purpose:** Plan Part 1 against the assignment before application implementation.
+
+**Significant outcomes:** Created the Part 1 plan. The user accepted the overall plan with the revisions recorded in P-002. No application implementation began during planning.
+
+Verbatim user planning request (file-reference metadata omitted; project request preserved):
+
+```text
+I am working on Part 1 (Monolithic Application) of my CS3560 Object-Oriented Programming final project. Read the attached final project instructions (also can be found in docs/assignment/) carefully and ensure our project satisfies every requirement (let me know if theres any changes we should add).
+
+
+
+My project is called **BytePets**, a simple virtual pet simulator where users can adopt either Oshawott from pokemon or Kirby. Each character has different personalities, starting statistics, and responses to actions.
+
+
+
+Core features:
+
+- Character selection and custom nickname
+- Hunger, happiness, energy, and coins
+- Feeding, playing, and sleeping
+- Different moods and behavioral states
+- Accessory customization
+- Undo functionality
+- Local saving and loading
+- A visually appealing but simple UI
+
+I plan to implement these seven design patterns:
+
+- Factory Method — Character creation
+- State — Character moods and behavior
+- Strategy — Different play activities
+- Observer — Automatic UI updates
+- Decorator — Character accessories
+- Command — User actions
+- Memento — Undo functionality
+
+I will use Java, IntelliJ IDEA, JavaFX, Maven, JUnit 5, PlantUML, and GitHub. I have never configured JavaFX before, so guide me through setting it up when we reach that stage.
+
+
+
+Before implementing anything, help me plan:
+
+- Project scope, requirements, and use cases.
+- Monolithic architecture and package/class structure.
+- Implementation and justification of all seven design patterns.
+- UML diagrams required to explain the application.
+- Unit and acceptance testing.
+- Documentation structure covering every assignment requirement, including recording actual AI prompts.
+- A GitHub commit strategy that preserves the initial implementation and subsequent refactoring.
+- A step-by-step development roadmap.
+- Final submission checklist and video demonstration plan.
+
+Keep the project simple, maintainable, and appropriate for an undergraduate OOP course. Avoid overengineering and unnecessary dependencies. I want to understand the implementation well enough to explain everything during my final video.
+
+
+
+Maintain documentation throughout development rather than leaving it until the end. Clearly distinguish the professor's requirements from your recommendations.
+
+
+
+For now, focus exclusively on planning Part 1. Do not begin implementation until I approve the plan.
+```
+
+For future entries record only the actual prompt, its purpose and significant outcomes.
+
+## P-002 — Simplify the approved plan
+
+**Purpose:** Apply the user's scope, gameplay, UML, logging and repository revisions before proceeding.
+
+**Actual prompt:**
+
+```text
+The plan looks good overall. Make the following minor revisions before proceeding:
+
+- Reduce the play strategies to two (Training and gentle play)
+- Give Oshawott and Kirby one small character-specific gameplay bonus each (simple).
+- Ensure gameplay rules allow the player to recover from low energy, high hunger, and insufficient coins without getting stuck.
+- Prioritize the four UML diagrams covered in class: Use Case, Class, Activity, and Sequence diagrams. Keep the architecture diagram to demonstrate the monolithic architecture.&#x20;
+- Keep UML diagrams and documentation concise without unnecessary duplication.
+- Simplify AI prompt logging, Just record actual prompts, their purpose, and significant outcomes.
+- Avoid unnecessary deployment packaging or custom installers.
+- Create a concise root-level AGENTS.md.
+- Exclude the professor's original assignment document from public GitHub. (gitignore)
+
+Keep all seven design patterns, unit and acceptance tests, refactoring evidence, and every explicit professor requirement. Prioritize simplicity and maintainability over additional features.
+```
+
+**Significant outcomes:** Revised the plan to two activities, Oshawott's +1 Training coin and Kirby's extra 5 hunger reduction on Feed, with an explicit recovery path. Prioritized the four class-covered UML types plus architecture, removed additional packaging work and simplified this log. Added root `AGENTS.md` and an assignment-specific `.gitignore`; the assignment is untracked. No application code or build configuration was added during this revision.

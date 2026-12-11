@@ -1,0 +1,12 @@
+# BytePets guidance
+
+- Follow `docs/PART1_PLAN.md` and the user's latest instructions. Keep work scoped to Part 1.
+- Distinguish professor requirements from recommendations. Favor simple Java/Maven/JavaFX code the student can explain; guide JavaFX setup when reached.
+- Preserve all seven patterns: Factory Method, State, Strategy, Observer, Decorator, Command and Memento. Use only Training and Gentle Play strategies.
+- Keep domain rules independent of JavaFX and file I/O. Preserve the documented character bonuses and recovery path from zero energy/coins and maximum hunger.
+- Maintain concise docs and Use Case, Class, Activity and Sequence UML plus one monolithic architecture diagram. Avoid duplicate explanations.
+- Log actual AI prompts, their purpose and significant outcomes in `docs/ai/prompts.md` as work occurs.
+- Include unit and acceptance tests; report only checks actually run. Use documented Maven commands once the build exists.
+- Preserve the first complete working implementation as `part1-initial`; make justified refactoring commits afterward and document before/after benefits before `part1-final`.
+- Keep the professor's original assignment document local and out of public Git history. Do not commit secrets, build output, IDE state or local saves.
+- Avoid new dependencies, custom installers, distribution packaging and features without a concrete need in the approved scope.
