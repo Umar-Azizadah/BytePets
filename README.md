@@ -2,7 +2,7 @@
 
 CS3560 final project, Part 1: a single-process JavaFX virtual pet application. Repository: [Umar-Azizadah/BytePets](https://github.com/Umar-Azizadah/BytePets).
 
-**Current stage:** roadmap Steps 1–3 complete: build baseline and JavaFX setup verified through PowerShell and IntelliJ. The window checks setup only; Step 4 (pet adoption and core rules) is next. Pet gameplay is not implemented yet.
+**Current stage:** roadmap Steps 1–4 complete. Domain-level adoption, feeding and sleeping are implemented and unit-tested. The window still checks JavaFX setup only; UI integration comes in Step 8. Next is Step 5: mood States and play Strategies.
 
 ## Windows quick start
 
@@ -36,7 +36,7 @@ See [Windows and IntelliJ setup](docs/setup.md) for the exact IDE steps and trou
 
 - [Approved Part 1 plan and requirement mapping](docs/PART1_PLAN.md)
 - [Context and requirements](docs/requirements.md), [use cases](docs/use-cases.md)
-- [Architecture](docs/architecture.md), [verification results](docs/testing.md)
+- [Architecture](docs/architecture.md), [pattern implementation](docs/patterns.md), [verification results](docs/testing.md)
 - [Refactoring evidence policy](docs/refactoring.md), [actual AI prompts](docs/ai/prompts.md)
 
 The professor's original assignment stays in `docs/assignment/` locally and is ignored by Git. Build output, local saves and IntelliJ machine settings are also ignored. No custom installer or distribution packaging is required by this project plan.

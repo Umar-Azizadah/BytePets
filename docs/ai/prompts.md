@@ -128,3 +128,35 @@ Proceed with the next unfinished step in the PART1_PLAN.md roadmap. Follow the e
 ```
 
 **Significant outcomes:** Completed the unfinished Step 3 setup gate. The offline wrapper clean build and IntelliJ Maven test each passed with 1 JUnit test and no failures/errors. Loaded the project through Maven and corrected IntelliJ's inherited Java 27 SDK to the installed Temurin 25; confirmed importer/runner inheritance and wrapper selection. Visually verified the terminal-launched window and its successful shutdown, then launched a fresh window from IntelliJ, clicked Check setup, observed the changed message and closed it with BUILD SUCCESS. Updated setup instructions, verification results and roadmap status; Step 4 is next. No gameplay code or premature initial-implementation tag was added.
+
+## P-006 — Implement adoption and core Pet rules
+
+**Purpose:** Complete roadmap Step 4 with domain-level adoption, invariant-enforcing pet rules and unit tests, while maintaining the affected documentation.
+
+**Actual prompt:**
+
+```text
+Proceed with Step 4: implement pet adoption and the core Pet rules with unit tests. Follow AGENTS.md and the approved plan, maintain documentation
+```
+
+**Significant outcomes:** Implemented Factory Method adoption for both characters, a JavaFX-independent Pet with validated immutable identity/private stats, feeding with Kirby's bonus, free sleep, clamping, personalized responses and failure results that preserve all pet data. Added domain unit tests; `.\mvnw.cmd -o -B test` passed with 53 total cases and no failures/errors/skips. Updated the affected requirement, use-case, architecture, pattern, testing and roadmap documentation. State/Strategy play and Oshawott's Training bonus remain Step 5; the UI remains the existing setup screen until Step 8. No new dependencies or premature initial-implementation tag were added.
+
+## P-007 — Establish the developer's design checkpoint
+
+**Purpose:** Make developer-supplied and approved design artifacts the specifications for remaining implementation without rewriting completed work or its history.
+
+**Actual prompt:**
+
+```text
+Update PART1_PLAN.md, AGENTS.md, use-cases.md, and architecture.md to reflect a design-driven development workflow.
+
+I, the developer, will provide and approve UML diagrams, requirements, use cases, architecture, and acceptance criteria as design specifications for the remaining implementation.
+
+Codex should reference these artifacts before implementing features rather than treating them solely as documentation generated afterward.
+
+Update the roadmap to reflect this design checkpoint. Continue maintaining the diagrams as the implementation evolves and after refactoring.
+
+Preserve the actual development history and existing prompt logs. Do not modify application code or repeat completed implementation steps.
+```
+
+**Significant outcomes:** Updated the four requested documents to require reference to the developer's supplied and approved requirements, use cases, architecture, UML and acceptance criteria before remaining implementation. Added the design checkpoint before Step 5 and each remaining feature, retained Steps 1–4 as completed history, and required diagram maintenance during implementation and after refactoring. Existing approvals can cover multiple steps without repeated requests. This was a documentation-only change; application code and earlier prompt entries were preserved, and completed implementation/tests were not repeated.

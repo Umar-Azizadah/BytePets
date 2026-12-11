@@ -11,6 +11,14 @@
 - Keep the professor's original assignment document local and out of public Git history. Do not commit secrets, build output, IDE state or local saves.
 - Avoid new dependencies, custom installers, distribution packaging and features without a concrete need in the approved scope.
 
+## Design specifications
+
+- The developer provides and approves requirements, use cases, architecture, UML and acceptance criteria for the remaining implementation. Read the relevant approved artifacts before implementing each feature; see the design checkpoint in plan Section 10.
+- Record the approved artifact paths/revisions in the affected documentation. Implement and derive tests from those specifications; do not infer design approval from code generated afterward.
+- If required specifications are missing, conflicting or unclear, resolve that with the developer before dependent implementation. Existing approvals persist; do not ask again for decisions already covered by the approved specifications.
+- Maintain diagrams alongside implementation and after refactoring. Obtain approval for substantive design changes before implementing them; keep names and relationships synchronized with the code.
+- Preserve the actual history: Steps 1–4 preceded this checkpoint. Do not repeat them or rewrite existing prompt entries to imply a different development sequence.
+
 ## Development Efficiency
 
 - Do not revisit completed roadmap steps unless a blocking issue arises.

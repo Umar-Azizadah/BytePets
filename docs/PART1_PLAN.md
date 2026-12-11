@@ -1,6 +1,6 @@
 # BytePets — Part 1 plan
 
-Status: approved plan with revisions incorporated. Steps 1–3 are complete. The Maven/JavaFX/JUnit baseline is committed, and its setup verification is documented. Step 4 (adoption and invariant-enforcing Pet rules) is next; gameplay implementation has not begun.
+Status: approved plan with revisions incorporated. Steps 1–4 are complete: the setup baseline is verified, and domain-level adoption, feeding and sleeping are implemented with unit tests. The UI remains the setup screen. Next is the developer design checkpoint below, followed by Step 5: State and Strategy. Completed steps are not repeated.
 
 ## 1. Assignment requirements and their evidence
 
@@ -35,7 +35,7 @@ Recommended scope: one local player, one current pet, one adoption screen, one p
 
 Use action-driven changes so tests and demonstrations are predictable. Sleep is an immediate action with a result message; it does not create a timed sleeping state. Moods are Hungry, Tired and Happy, where Happy is the normal mood rather than a separate threshold on the happiness meter. Every successful domain action recomputes mood.
 
-### Proposed numeric rules — recommendations pending approval
+### Approved numeric rules — user-approved design, not professor requirements
 
 Hunger is a need meter: 0 means full and 100 means very hungry. Happiness and energy use 0–100, with higher being better. Coins are nonnegative integers. Clamp meters after updates; never allow coins to become negative. Use integers throughout.
 
@@ -162,7 +162,7 @@ Tradeoff to explain: seven required patterns introduce more types than this smal
 
 ## 6. UML plan
 
-The assignment requires UML without naming diagram types. The user prioritizes the four types covered in class. Create one concise diagram of each, plus one architecture diagram:
+The assignment requires UML without naming diagram types. The user prioritizes the four types covered in class. For remaining implementation, the developer will supply and approve these diagrams as design specifications before Codex implements the relevant features. Keep one concise diagram of each type, plus one architecture diagram:
 
 1. **Use Case:** player and the core user goals; details and failure flows live in the use-case table rather than on the diagram.
 2. **Class:** the seven patterns' key participants and relationships in one grouped view. Omit getters, exhaustive fields and incidental UI classes; the pattern table supplies justifications.
@@ -170,9 +170,11 @@ The assignment requires UML without naming diagram types. The user prioritizes t
 4. **Sequence:** one Training request with success and rejection alternatives, then Undo; show Command, Strategy, State, Memento and Observer interaction without duplicating all activity-flow detail.
 5. **Architecture:** one component/package view showing UI, application, domain and persistence inside a single process, with the save file outside that process.
 
-Use PlantUML and export readable SVG/PNG alongside the sources. Keep mood precedence in the rules table/text; no separate State diagram or second Class diagram is planned. Link diagrams from the architecture/pattern documents instead of repeating explanations.
+Use PlantUML and export readable SVG/PNG alongside the sources. Read the approved diagram sources before feature implementation, then maintain them as code evolves and after refactoring. Resolve substantive design changes with the developer before dependent implementation. Keep mood precedence in the rules table/text; no separate State diagram or second Class diagram is planned. Link diagrams from the architecture/pattern documents instead of repeating explanations. Do not present later-maintained diagrams as evidence that UML preceded the already completed Steps 1–4.
 
 ## 7. Verification plan
+
+For remaining features, the developer supplies and approves acceptance criteria together with the relevant requirements, use cases, architecture and UML. Read those criteria before implementation and derive tests from their observable expected outcomes; the scenarios below remain the baseline, not a replacement for that checkpoint. Record actual results separately from expected behavior.
 
 Use JUnit 5 without a mocking library. Domain and application tests do not start JavaFX. `mvn test` will run both unit tests and application acceptance tests, with test names/folders clearly distinguishing them. Manual GUI acceptance complements those tests and is committed with actual observed results. No numeric coverage target is specified; prioritize behavior and boundaries.
 
@@ -224,7 +226,7 @@ docs/
   uml/                           PlantUML source and rendered diagrams
 ```
 
-For each feature: update requirement/use-case → record actual AI prompt → implement after approval → verify behavior → update relevant diagram/pattern mapping → record result → commit. Keep these documents concise and link across them instead of repeating the same text. Final line-number/code links must be added against real final code, not predicted now.
+For each remaining feature: record the actual AI prompt → read the developer-supplied and approved requirements, use cases, architecture, UML and acceptance criteria → resolve gaps/conflicts before dependent coding → implement and test against those specifications → synchronize diagrams and pattern mappings → record actual results → commit. Record the relevant approved artifact paths/revisions in the affected document so future work uses the same design. Keep these documents concise and link across them instead of repeating the same text. Final line-number/code links must be added against real final code, not predicted now. Preserve existing prompt entries and the actual sequence of completed work; apply this workflow prospectively.
 
 Prompt log format: actual prompt text, a brief purpose and significant outcomes only. Record meaningful follow-ups as they occur, including changes or rejected suggestions that affected the design. Do not require tool/model metadata, timestamps, commit mappings, full transcripts or repeated test reports. Do not invent prompts or store secrets.
 
@@ -255,22 +257,24 @@ Each refactoring entry: original issue → before commit/file → after commit/f
 
 ## 10. Development roadmap and approval gates
 
-Progress as of December 11, 2026: Steps 1–3 complete. The wrapper build and IntelliJ Maven test each passed with 1 JUnit test and no failures/errors. The setup window was visually verified, its button exercised in a fresh IntelliJ launch, and both terminal/IDE runs exited successfully after closing it. IntelliJ Project SDK, Maven importer and runner use Temurin 25; Maven home uses the wrapper. See `testing.md` for the observed results and `setup.md` for reproduction. Next: Step 4. No `part1-initial` tag yet; the complete gameplay application must exist first.
+Progress as of December 11, 2026: Steps 1–4 complete. Step 4 added Factory Method adoption, validated Pet identity/stats, feeding with Kirby's bonus, free sleep, clamping and failure results that preserve pet data. Maven verification passed with 53 tests and no failures/errors/skips; see `testing.md`. The next action is the developer design checkpoint before Step 5 (State/Strategy play and Oshawott's Training bonus). Commands/undo, persistence, accessories, UI integration and application acceptance remain scheduled later. Completed setup checks are retained in `testing.md` and `setup.md`. No `part1-initial` tag yet; the complete application must exist first.
+
+**Design checkpoint — after Step 4, before Step 5 and each remaining feature:** the developer provides and approves the relevant requirements, use cases, architecture, UML and acceptance criteria. Codex reads those artifacts before coding, records their paths/revisions in the affected documentation, and identifies any missing or conflicting specifications for the developer to resolve. One approved design may cover several roadmap steps; do not request the same approval again. The checkpoint is not yet recorded as satisfied for the remaining implementation. This is the developer's workflow requirement, not an additional professor requirement.
 
 1. Incorporate the accepted plan revisions and repository guidance. Then proceed to setup and implementation using the revised scope.
 2. Establish repository and short baseline docs. Check target machine, JDK and IntelliJ installation; select compatible supported Java/JavaFX/plugin versions at that time.
 3. Guided JavaFX setup: configure IntelliJ Project SDK and Maven runner JDK consistently; create the Maven project; add version-pinned JavaFX controls, JavaFX Maven plugin and JUnit 5 plus appropriate test plugin; import/reload Maven; run a minimal window through Maven and IntelliJ; document exact working commands. Prefer a non-modular project initially (no `module-info.java`) and programmatic layouts plus CSS to avoid FXML/controller wiring overhead. Maven should manage JavaFX rather than a manually downloaded SDK. Verify current setup documentation when doing this stage.
 4. Build adoption and invariant-enforcing Pet rules with unit tests. Populate requirement/use-case docs with actual behavior.
-5. Add State and Strategy and threshold tests; draft the concise Class and Activity diagrams.
-6. Add Command/Memento and Observer; verify failure/no-op/undo behavior and notification order.
-7. Add Decorator and local save/load, including invalid-save handling and round trips.
-8. Build and polish the two-screen UI with local assets. Wire it to application operations, not direct model mutation.
-9. Run integrated acceptance flows; verify build/run outside IntelliJ; finish pattern mappings and initial UML. Capture `part1-initial` only when this first complete version works.
-10. Inspect actual code, perform justified refactoring in separate commits, rerun affected tests, and explain the final request flow.
+5. After the design checkpoint, implement State and Strategy from the relevant approved specifications and Class/Activity diagrams; add threshold and acceptance-criteria tests and maintain those diagrams.
+6. Reference the approved Class/Sequence diagrams and action/undo specifications before adding Command/Memento and Observer; verify failure/no-op/undo behavior and notification order, then synchronize diagrams.
+7. Follow the approved accessory/persistence design and acceptance criteria to add Decorator and local save/load, including invalid-save handling and round trips; maintain the relevant diagrams.
+8. Follow the approved use cases, interaction flows and architecture to build and polish the two-screen UI with local assets. Wire it to application operations, not direct model mutation; keep diagrams current.
+9. Run integrated acceptance flows against the approved criteria; verify build/run outside IntelliJ; reconcile pattern mappings and UML with the implemented design. Capture `part1-initial` only when this first complete version works.
+10. The developer inspects the actual code and selects justified refactoring. Resolve substantive design changes before implementation; preserve before/after commits, rerun affected tests, update diagrams/architecture and explain the final request flow.
 11. Synchronize final diagrams/docs; run final build/unit/acceptance checks; verify the documented Maven build/run from a fresh checkout; tag `part1-final`.
 12. Rehearse and record the 7–9 minute Part 1 segment. Keep material ready to combine with the separately developed Part 2 segment into the required final video.
 
-Approval of this plan authorizes subsequent development according to it; JavaFX setup should be explained when reached, with small steps the student can reproduce. No additional approval gates for ordinary reversible implementation work are proposed.
+Overall plan approval establishes scope; the developer's approved design artifacts now guide the remaining implementation through the checkpoint above. Once the relevant specifications are supplied and approved, continue ordinary implementation within them without repeatedly seeking the same approval. Maintain diagrams throughout development and after refactoring. Do not restart completed steps, rewrite existing prompt logs or imply that the new workflow was used before it was introduced.
 
 ## 11. Submission checklist and video outline
 

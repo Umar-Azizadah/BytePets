@@ -8,4 +8,15 @@ Professor requirements: one monolithic application, at least seven justified pat
 
 Quality goals: understandable Java, predictable action-driven behavior, no gameplay lockouts, domain independent of JavaFX/file I/O, clear feedback, reproducible build and concise docs. No services, database, real-time decay or extra packaging.
 
-Current implementation supports only the setup window. FR-01–FR-09, character bonuses, recovery behavior and seven pattern implementations are planned, not complete.
+Step 4 implementation status:
+
+| Requirement | Implemented and unit-tested | Remaining work |
+| --- | --- | --- |
+| FR-01 adoption | Factory Method creators supply the approved character defaults; nickname is trimmed and validated | Selection/nickname UI and session integration |
+| FR-02 feedback | Character-specific welcome/feed/sleep messages; last successful message retained on failure | Stats display, moods and automatic UI updates |
+| FR-03 actions | Feed cost/effects, Kirby's feeding bonus, free sleep and stat clamping | State/Strategy play and Oshawott's Training bonus in Step 5; UI wiring later |
+| FR-08 invalid operations | Invalid construction is rejected; insufficient coins and full-energy sleep change nothing | Invalid save handling and application-level acceptance coverage |
+
+Stat meters stay within 0–100 and coins are nonnegative. Valid initial data is required; action effects clamp at meter bounds. Nickname length counts Unicode code points after trimming (1–20), so an emoji counts as one character. Identity is immutable, with no public stat setters.
+
+Free rest works at maximum hunger and zero coins, covering the first part of the recovery path. The complete earn/feed recovery scenario depends on Step 5. FR-04–FR-07 and FR-09 remain pending. The JavaFX window is still the setup screen; domain completion does not imply end-to-end feature acceptance.

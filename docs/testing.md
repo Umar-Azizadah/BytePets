@@ -2,7 +2,7 @@
 
 Run `.\mvnw.cmd clean test` in PowerShell, or Maven Lifecycle → test in IntelliJ. Surefire discovers JUnit 5 tests ending in `Test`. Generated reports live under ignored `target/surefire-reports/`.
 
-The current resource test checks that the CSS required by window creation is on the runtime classpath. It starts no JavaFX toolkit. It is a build baseline check, not evidence of completed pet rules or acceptance coverage.
+The resource check verifies the setup window's CSS; domain unit tests cover adoption and core Pet rules. These tests start no JavaFX toolkit. Application/GUI acceptance coverage will follow once the session and UI exist.
 
 ## Setup verification — December 11, 2026
 
@@ -17,4 +17,14 @@ The current resource test checks that the CSS required by window creation is on 
 | IntelliJ Maven Lifecycle → test | Passed: 1 test, 0 failures/errors/skips; Surefire report refreshed at 07:09 on December 11, 2026 |
 | IntelliJ JavaFX launch, fresh button click and shutdown | Passed: Maven Plugins → javafx → javafx:run opened the window; button responded; closing the window produced BUILD SUCCESS in IntelliJ |
 
-Gameplay unit tests and application/GUI acceptance tests are pending. Their boundary cases, recovery scenarios and recording format remain in [plan Section 7](PART1_PLAN.md#7-verification-plan). Do not treat dependency download, compilation or the setup button as acceptance of gameplay requirements.
+## Step 4 unit verification — December 11, 2026
+
+Executed once with `.\mvnw.cmd -o -B test` using the configured JDK 25. Result: **53 tests, 0 failures, 0 errors, 0 skipped; BUILD SUCCESS**. Counts include parameterized cases.
+
+| Suite | Cases | Behavior verified |
+| --- | ---: | --- |
+| `ApplicationResourcesTest` | 1 | Existing stylesheet classpath check |
+| `PetCreatorTest` | 16 | Exact character defaults, independent adoptions, trimming, 1/20-character boundaries, Unicode/emoji names and invalid names |
+| `PetTest` | 36 | Constructor invariants, exact feed cost/effects, Kirby bonus, clamping, zero-hunger feeding, exact/insufficient coin boundaries, free rest at maximum hunger/zero coins, full-energy no-op, character responses and unchanged data on failure |
+
+Only affected code was tested through Maven; completed IDE/JavaFX setup checks were not repeated. No new dependencies or test framework were added. This step implements domain operations; application/GUI acceptance, the full play/earn/feed recovery path, Oshawott's Training bonus, moods and undo are pending in their scheduled stages. The final test/acceptance scope remains in [plan Section 7](PART1_PLAN.md#7-verification-plan).
