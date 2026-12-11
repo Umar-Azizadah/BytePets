@@ -1,6 +1,6 @@
 # Actual AI prompt log
 
-This log records actual instructions, not hypothetical examples.  Add code-generation, debugging and refactoring prompts as development occurs.
+This log records actual instructions, not hypothetical examples. Add code-generation, debugging and refactoring prompts as development occurs.
 
 ## P-001 — Part 1 planning
 
@@ -92,3 +92,27 @@ Keep all seven design patterns, unit and acceptance tests, refactoring evidence,
 ```
 
 **Significant outcomes:** Revised the plan to two activities, Oshawott's +1 Training coin and Kirby's extra 5 hunger reduction on Feed, with an explicit recovery path. Prioritized the four class-covered UML types plus architecture, removed additional packaging work and simplified this log. Added root `AGENTS.md` and an assignment-specific `.gitignore`; the assignment is untracked. No application code or build configuration was added during this revision.
+
+## P-003 — Establish documentation and JavaFX build baseline
+
+**Purpose:** Begin approved roadmap Steps 2–3, configure the development environment and verify a basic window before gameplay implementation.
+
+**Actual prompt:**
+
+```text
+The Part 1 plan is approved. Follow AGENTS.md and begin Steps 2–3 of Section 10 in docs/PART1_PLAN.md. Establish the baseline documentation and configure Maven, JavaFX and JUnit 5. Guide me through IntelliJ and Windows setup. Verify a basic JavaFX window launches before proceeding to gameplay implementation.
+```
+
+**Significant outcomes:** Added baseline documentation, Windows/IntelliJ setup guidance, a pinned Maven build and standard Maven wrapper, a JavaFX setup window with CSS and a JUnit 5 resource check. The wrapper build passed with 1 test and no failures. Windows reported the running setup window, but Computer Use was stopped with Escape before visual/button/close verification or IntelliJ import/run verification was completed. Gameplay implementation has not begun. This entry was added retrospectively after the user identified its omission; it was not recorded during the original setup turn.
+
+## P-004 — Correct the missing prompt entry
+
+**Purpose:** Identify and repair the omission from the actual prompt log.
+
+**Actual prompt:**
+
+```text
+Why did my last prompt not go into the prompts.md?
+```
+
+**Significant outcomes:** Acknowledged the missed logging step and added P-003 with its actual results and outstanding checks. Future task prompts should be recorded when work begins, with significant outcomes updated before the turn ends when possible.

@@ -1,0 +1,27 @@
+.root {
+    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-font-size: 16px;
+    -fx-background-color: #f2f7fc;
+}
+
+.label {
+    -fx-text-fill: #24354b;
+}
+
+.title {
+    -fx-font-size: 36px;
+    -fx-font-weight: bold;
+}
+
+.button {
+    -fx-background-color: #315f99;
+    -fx-text-fill: white;
+    -fx-padding: 12px 24px;
+    -fx-background-radius: 8px;
+}
+
+.button:focused {
+    -fx-border-color: #16345d;
+    -fx-border-radius: 8px;
+    -fx-border-width: 2px;
+}

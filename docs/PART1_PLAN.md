@@ -73,7 +73,7 @@ Functional requirements:
 | ----- | ---------------------------------------------------- | ------------------------------------------------------------------------- |
 | FR-01 | Adopt either character with a validated nickname     | Both characters show their expected initial values and name               |
 | FR-02 | Display stats, coins, mood and personalized feedback | Display agrees with the model after each change                           |
-| FR-03 | Feed, play using two activities, and rest          | Each valid action applies its specified effects                           |
+| FR-03 | Feed, play using two activities, and rest            | Each valid action applies its specified effects                           |
 | FR-04 | Apply mood-specific play permissions                 | Threshold and combined-threshold cases follow precedence                  |
 | FR-05 | Equip/remove Hat and Bow                             | Base, single and combined appearance work without changing stats          |
 | FR-06 | Undo the latest successful domain action             | Stats, accessories, character identity and prior message restore together |
@@ -145,8 +145,8 @@ Keep delivery simple: one Maven/JavaFX desktop application with a documented JDK
 | Pattern        | Participants and intended implementation                                                                                                                                   | Why it fits and how to demonstrate it                                                                                                                                                                                                                                        |
 | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Factory Method | Abstract `PetCreator.adopt(name)` calls protected abstract `createPet(name)`; `OshawottCreator` and `KirbyCreator` override creation and supply type-specific defaults     | Adoption follows a common workflow with varying constructed pet configuration. Show the inherited workflow invoking an overridden factory method. A single static switch named Factory would only demonstrate a simple factory                                               |
-| State          | `Pet` has a `PetState`; concrete states implement play permission and state-specific feedback. `MoodResolver` selects one using documented precedence                      | Mood changes behavior, rather than only changing a label. Demo identical Training request allowed in Happy and rejected in Hungry/Tired                                                                                                                                         |
-| Strategy       | `PlayCommand` receives a `PlayStrategy`; Training and Gentle Play implement common activity operations/requirements                                                 | Player can switch algorithms without a growing activity switch in the controller. State checks permission; Strategy defines activity effects, keeping the responsibilities separate                                                                                          |
+| State          | `Pet` has a `PetState`; concrete states implement play permission and state-specific feedback. `MoodResolver` selects one using documented precedence                      | Mood changes behavior, rather than only changing a label. Demo identical Training request allowed in Happy and rejected in Hungry/Tired                                                                                                                                      |
+| Strategy       | `PlayCommand` receives a `PlayStrategy`; Training and Gentle Play implement common activity operations/requirements                                                        | Player can switch algorithms without a growing activity switch in the controller. State checks permission; Strategy defines activity effects, keeping the responsibilities separate                                                                                          |
 | Observer       | `PetSession` supports add/remove `PetListener`; controller subscribes once; publish one notification after completed successful mutation, undo, adoption or load           | Screen follows application changes automatically. Use a detached display snapshot/value object if useful so listeners cannot mutate the pet. Keep callbacks on the JavaFX thread, since actions are synchronous                                                              |
 | Decorator      | `PetAppearance` is implemented by `BaseAppearance`; an abstract `AccessoryDecorator` wraps another appearance; Hat/Bow delegate and append their description/visual layers | Supports combined accessories while retaining the same interface. Decorating only a string or toggling flags without recursive wrappers would be weak evidence. Persist accessory IDs and rebuild the wrapper chain in fixed order; do not decorate the mutable `Pet` itself |
 | Command        | `PetCommand` encapsulates an action with its target and arguments; `CommandManager` runs Feed, Play, Sleep and Equip commands                                              | Routes user actions through one execution/history path, making undo consistent. UI never modifies pet stats directly. Save/Load are session operations; forcing every button into a command is unnecessary                                                                   |
@@ -176,16 +176,16 @@ Use PlantUML and export readable SVG/PNG alongside the sources. Keep mood preced
 
 Use JUnit 5 without a mocking library. Domain and application tests do not start JavaFX. `mvn test` will run both unit tests and application acceptance tests, with test names/folders clearly distinguishing them. Manual GUI acceptance complements those tests and is committed with actual observed results. No numeric coverage target is specified; prioritize behavior and boundaries.
 
-| Unit area           | Important assertions                                                                                                                            |
-| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Creation/validation | Each creator supplies correct defaults; Oshawott Training awards 7 coins and Kirby Feed removes 30 hunger; other actions retain base effects; invalid names rejected; trimmed names preserved                                                         |
-| Stats/actions       | Exact deltas; clamp at 0/100; exact energy/cost boundary succeeds; insufficient resources leave all state unchanged                             |
-| State               | Energy 20/21, hunger 69/70; Tired wins when both thresholds hold; play permissions differ                                                       |
-| Strategy            | Both activities have specified effects and resource requirements                                                                           |
-| Observer            | Exactly one event per successful change; none for failures/no-ops; unsubscribe works                                                            |
-| Decorator           | Base/Hat/Bow/both, delegation order, no duplicates; removals rebuild correctly                                                                  |
-| Memento/Command     | Feed, play, rest and accessory undo restore full state; immutable snapshot; failed/no-op command retains previous undo; second undo unavailable |
-| Persistence         | Round trip all saved fields, invalid/missing/version-unsupported data, temporary directory isolation, load failure leaves session/undo intact   |
+| Unit area           | Important assertions                                                                                                                                                                          |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Creation/validation | Each creator supplies correct defaults; Oshawott Training awards 7 coins and Kirby Feed removes 30 hunger; other actions retain base effects; invalid names rejected; trimmed names preserved |
+| Stats/actions       | Exact deltas; clamp at 0/100; exact energy/cost boundary succeeds; insufficient resources leave all state unchanged                                                                           |
+| State               | Energy 20/21, hunger 69/70; Tired wins when both thresholds hold; play permissions differ                                                                                                     |
+| Strategy            | Both activities have specified effects and resource requirements                                                                                                                              |
+| Observer            | Exactly one event per successful change; none for failures/no-ops; unsubscribe works                                                                                                          |
+| Decorator           | Base/Hat/Bow/both, delegation order, no duplicates; removals rebuild correctly                                                                                                                |
+| Memento/Command     | Feed, play, rest and accessory undo restore full state; immutable snapshot; failed/no-op command retains previous undo; second undo unavailable                                               |
+| Persistence         | Round trip all saved fields, invalid/missing/version-unsupported data, temporary directory isolation, load failure leaves session/undo intact                                                 |
 
 Acceptance scenarios operate at `PetSession` with real commands and temporary local saves. They should assert user-visible outcomes across components, not repeat isolated method tests:
 
@@ -247,11 +247,15 @@ Recommended chronological commits:
 
 Commits can include their feature tests and docs rather than postponing them until step 8. The initial tag must precede actual refactoring. Preserve it; do not squash/rebase away the before/after evidence. Initial work should be sound, not deliberately made poor to manufacture a refactor. Choose improvements after inspecting real generated code. Possible candidates, only if warranted: extract repeated validation, move UI rule logic into domain, unify duplicated action handling, or separate save parsing from session replacement. Preserve visible behavior and use regression tests to demonstrate that. A semantic change or bug fix must be identified separately.
 
+After the initial AI-generated implementation is complete, the developer will review the source code, identify areas for improvement, and determine which components require refactoring.
+
+The initial implementation will be preserved to demonstrate meaningful before-and-after improvements. All refactoring changes, design benefits, and verification results will be documented in refactoring.md.
+
 Each refactoring entry: original issue → before commit/file → after commit/file → reason → behavior impact → relevant test evidence. `git diff part1-initial..part1-final` supports the explanation; tags alone do not explain the changes.
 
 ## 10. Development roadmap and approval gates
 
-1. Incorporate the accepted plan revisions and repository guidance (this step). Then proceed to setup and implementation using the revised scope.
+1. Incorporate the accepted plan revisions and repository guidance. Then proceed to setup and implementation using the revised scope.
 2. Establish repository and short baseline docs. Check target machine, JDK and IntelliJ installation; select compatible supported Java/JavaFX/plugin versions at that time.
 3. Guided JavaFX setup: configure IntelliJ Project SDK and Maven runner JDK consistently; create the Maven project; add version-pinned JavaFX controls, JavaFX Maven plugin and JUnit 5 plus appropriate test plugin; import/reload Maven; run a minimal window through Maven and IntelliJ; document exact working commands. Prefer a non-modular project initially (no `module-info.java`) and programmatic layouts plus CSS to avoid FXML/controller wiring overhead. Maven should manage JavaFX rather than a manually downloaded SDK. Verify current setup documentation when doing this stage.
 4. Build adoption and invariant-enforcing Pet rules with unit tests. Populate requirement/use-case docs with actual behavior.
@@ -294,6 +298,6 @@ Suggested Part 1 segment (8 minutes 40 seconds):
 | 2:50–5:40 | Seven patterns with focused code views; trace one Play request through Strategy, State, Command, Memento and Observer, then show creators and decoration |
 | 5:40–6:50 | Actual before/after refactoring diff, benefits and final flow                                                                                            |
 | 6:50–7:40 | Unit and acceptance tests, key edge cases and results                                                                                                    |
-| 7:40–8:40 | Maven setup/run, documentation and actual AI use; leave timing buffer                                                                                   |
+| 7:40–8:40 | Maven setup/run, documentation and actual AI use; leave timing buffer                                                                                    |
 
 Explain why each abstraction exists, not just its name. Prepare readable code tabs, terminal commands, a clean save and a rehearsal script. Review the recording for readable text and audible narration. Do not claim a test or deployment succeeded unless its execution was observed.
