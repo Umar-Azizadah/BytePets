@@ -5,8 +5,6 @@ import bytepets.domain.AccessoryType;
 import bytepets.domain.ActionResult;
 import bytepets.domain.observer.PetListener;
 import bytepets.domain.observer.PetViewData;
-import bytepets.domain.play.GentlePlayStrategy;
-import bytepets.domain.play.TrainingStrategy;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
@@ -117,9 +115,8 @@ public final class PetController implements PetListener, AutoCloseable {
         petView.feed.setOnAction(event -> action(session::feed, SpriteFrames.Clip.FEED));
         petView.sleep.setOnAction(event -> action(session::sleep, SpriteFrames.Clip.SLEEP));
         petView.play.setOnAction(event -> {
-            boolean training = "Training".equals(petView.activity.getValue());
-            action(() -> session.play(training ? new TrainingStrategy() : new GentlePlayStrategy()),
-                    training ? SpriteFrames.Clip.TRAINING : SpriteFrames.Clip.GENTLE);
+            PlayActivity selected = petView.activity.getValue();
+            action(() -> session.play(selected.strategy()), selected.clip());
         });
         petView.hat.setOnAction(event -> action(() -> session.equip(AccessoryType.HAT, petView.hat.isSelected()), null));
         petView.bow.setOnAction(event -> action(() -> session.equip(AccessoryType.BOW, petView.bow.isSelected()), null));

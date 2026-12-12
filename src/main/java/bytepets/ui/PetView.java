@@ -13,7 +13,7 @@ final class PetView extends VBox implements AutoCloseable {
     final Button feed = new Button("Feed · 5 coins");
     final Button play = new Button("Play");
     final Button sleep = new Button("Sleep · free");
-    final ComboBox<String> activity = new ComboBox<>();
+    final ComboBox<PlayActivity> activity = new ComboBox<>();
     final CheckBox hat = new CheckBox("Hat");
     final CheckBox bow = new CheckBox("Bow");
     final Button undo = new Button("Undo");
@@ -51,8 +51,10 @@ final class PetView extends VBox implements AutoCloseable {
                 new Label("Make it yours  ·  free accessories"), new HBox(20, hat, bow));
         meters.getStyleClass().add("panel"); meters.setPrefWidth(310);
         HBox body = new HBox(18, habitat, meters); body.setAlignment(Pos.CENTER);
-        activity.getItems().addAll("Training", "Gentle Play");
-        activity.getSelectionModel().select("Gentle Play");
+        activity.getItems().addAll(PlayActivity.values());
+        activity.setCellFactory(list -> activityCell());
+        activity.setButtonCell(activityCell());
+        activity.getSelectionModel().select(PlayActivity.GENTLE_PLAY);
         activity.setId("activity"); activity.setAccessibleText("Play activity");
         feed.setId("feed"); play.setId("play"); sleep.setId("sleep"); hat.setId("hat"); bow.setId("bow");
         undo.setId("undo"); save.setId("save"); load.setId("load"); newPet.setId("new-pet");
@@ -62,6 +64,16 @@ final class PetView extends VBox implements AutoCloseable {
         feedback.setMaxWidth(Double.MAX_VALUE); feedback.getStyleClass().add("feedback");
         HBox tools = new HBox(12, undo, save, load, newPet); tools.setAlignment(Pos.CENTER);
         getChildren().addAll(header, body, actions, feedback, tools);
+    }
+
+    private ListCell<PlayActivity> activityCell() {
+        return new ListCell<>() {
+            @Override
+            protected void updateItem(PlayActivity item, boolean empty) {
+                super.updateItem(item, empty);
+                setText(empty || item == null ? null : item.label());
+            }
+        };
     }
 
     private VBox meter(String label, String id, ProgressBar bar, Label value) {

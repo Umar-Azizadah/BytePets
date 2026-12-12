@@ -98,10 +98,28 @@ class PetUiAcceptanceTest {
             node("nickname", TextField.class).setText("  Buddy 🌟  ");
             node("nickname", TextField.class).fireEvent(new ActionEvent());
             assertRendered(); assertFitsWindow(); assertEquals("Buddy 🌟", text("pet-name"));
+            assertEquals(PlayActivity.GENTLE_PLAY, screen().activity.getValue());
+            assertEquals(java.util.List.of(PlayActivity.TRAINING, PlayActivity.GENTLE_PLAY),
+                    screen().activity.getItems());
+            assertFalse(screen().activity.isEditable());
+            assertEquals("Gentle Play", screen().activity.getButtonCell().getText());
             click("feed"); assertRendered(); assertEquals(SpriteFrames.Clip.FEED, screen().sprite.currentClip());
-            screen().activity.setValue("Training"); click("play"); assertRendered();
+            var beforeTraining = session.getView().orElseThrow();
+            screen().activity.setValue(PlayActivity.TRAINING); click("play"); assertRendered();
+            var trained = session.getView().orElseThrow();
+            assertEquals(beforeTraining.coins() + (type == PetType.OSHAWOTT ? 7 : 6), trained.coins());
+            assertEquals(beforeTraining.energy() - 20, trained.energy());
+            assertEquals(Math.min(100, beforeTraining.hunger() + 15), trained.hunger());
+            assertEquals(Math.min(100, beforeTraining.happiness() + 20), trained.happiness());
+            assertEquals("Training", screen().activity.getButtonCell().getText());
             assertEquals(SpriteFrames.Clip.TRAINING, screen().sprite.currentClip());
-            screen().activity.setValue("Gentle Play"); click("play"); assertRendered();
+            screen().activity.setValue(PlayActivity.GENTLE_PLAY); click("play"); assertRendered();
+            var gentlyPlayed = session.getView().orElseThrow();
+            assertEquals(trained.coins() + 2, gentlyPlayed.coins());
+            assertEquals(trained.energy() - 5, gentlyPlayed.energy());
+            assertEquals(Math.min(100, trained.hunger() + 5), gentlyPlayed.hunger());
+            assertEquals(Math.min(100, trained.happiness() + 5), gentlyPlayed.happiness());
+            assertEquals("Gentle Play", screen().activity.getButtonCell().getText());
             assertEquals(SpriteFrames.Clip.GENTLE, screen().sprite.currentClip());
             click("sleep"); assertRendered(); assertEquals(SpriteFrames.Clip.SLEEP, screen().sprite.currentClip());
             click("hat"); var priorBow = session.getView().orElseThrow();
@@ -120,6 +138,7 @@ class PetUiAcceptanceTest {
             session.addListener(view -> navigationEvents[0]++);
             click("new-pet"); click("cancel-adoption"); assertRendered();
             assertEquals(beforeCancel, session.getView().orElseThrow());
+            assertEquals(PlayActivity.GENTLE_PLAY, screen().activity.getValue());
             assertEquals(0, navigationEvents[0]);
             click("play"); assertRendered();
             var beforeReplacement = session.getView().orElseThrow();
@@ -184,7 +203,7 @@ class PetUiAcceptanceTest {
         fx(() -> {
             open(); click("continue"); assertTrue(text("adoption-feedback").contains("Could not load"));
             click("choose-kirby"); node("nickname", TextField.class).setText("Kirby"); click("adopt");
-            screen().activity.setValue("Training"); click("play"); click("play");
+            screen().activity.setValue(PlayActivity.TRAINING); click("play"); click("play");
             var before = session.getView().orElseThrow();
             click("play"); assertEquals(before, session.getView().orElseThrow());
             assertRendered(); assertNotEquals(before.lastActionMessage(), text("feedback"));
@@ -236,10 +255,10 @@ class PetUiAcceptanceTest {
             assertEquals(SpriteFrames.Clip.SLEEP, screen().sprite.currentClip());
             click("hat"); // A new committed change cancels playback and renders the current mood.
             assertEquals(SpriteFrames.Clip.HUNGRY, screen().sprite.currentClip());
-            screen().activity.setValue("Training"); var before = session.getView().orElseThrow();
+            screen().activity.setValue(PlayActivity.TRAINING); var before = session.getView().orElseThrow();
             click("play"); assertEquals(before, session.getView().orElseThrow());
             assertEquals(SpriteFrames.Clip.HUNGRY, screen().sprite.currentClip());
-            screen().activity.setValue("Gentle Play"); click("play");
+            screen().activity.setValue(PlayActivity.GENTLE_PLAY); click("play");
             assertEquals(2, session.getView().orElseThrow().coins());
             assertEquals(SpriteFrames.Clip.GENTLE, screen().sprite.currentClip());
             assertRendered();
