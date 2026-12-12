@@ -46,6 +46,6 @@ No manual JavaFX SDK, FXML, `module-info.java`, extra IntelliJ plugin, custom in
 | JavaFX runtime/components missing when clicking a Java main gutter icon | Use the Maven `javafx:run` configuration described above |
 | Red imports / dependencies unavailable | Reload Maven, confirm internet access and disable Maven offline mode while downloading |
 | Wrapper/dependency download fails | Check internet/proxy access to Maven Central; keep the build versions pinned rather than downloading random JARs |
-| Process keeps running | Close the setup window, or stop this project's run configuration |
+| Process keeps running | Close the BytePets window, or stop this project's run configuration |
 
 Official references: [OpenJFX Maven setup](https://openjfx.io/openjfx-docs/maven), [JavaFX 25 JDK compatibility](https://openjfx.io/highlights/25/), [IntelliJ Maven support](https://www.jetbrains.com/help/idea/maven-support.html), [Apache Maven wrapper](https://maven.apache.org/wrapper/), [JUnit 5 guide](https://docs.junit.org/5.14.5/user-guide/).

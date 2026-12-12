@@ -31,7 +31,7 @@ note right
 Save/Load/adoption/Undo have separate session flows.
 Recovery never requires Undo, Load or replacement.
 Full rules: PART1_PLAN.md Section 2.
-Step 5 implements Pet validation/effects/mood and domain recovery.
-Session, history, notification and gameplay UI remain target flows.
+Sleep restores energy immediately; its animation is only feedback.
+Visual playback never changes the model or blocks the next action.
 end note
 @enduml

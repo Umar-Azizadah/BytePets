@@ -44,4 +44,4 @@ Two screens, two activities, three moods, two accessories, one save slot, one un
 
 At commit `41ddb1e7154a221424935cfacfde620ed15b36f2`, domain adoption/validation, feed/Kirby bonus, sleep and Factory Method existed before these design specifications.
 
-Steps 5–7 added the remaining patterns, session operations and persistence. Step 8 implements the adoption/pet screens, numeric meters, feedback, accessory layers and supplied sprite animations from [ui-design.md](ui-design.md). JavaFX control-level acceptance covers both characters and core operations; final integrated/manual acceptance, restart/fresh-checkout checks and asset attribution verification remain pending. Actual execution results are in [testing.md](testing.md).
+Steps 5–8 implemented the remaining patterns, session/persistence and JavaFX presentation from [ui-design.md](ui-design.md). Step 9 verifies the complete initial application through automated, clean-checkout and native standalone/restart checks. Asset attribution confirmation, developer-selected refactoring and final-version/submission checks remain pending. Actual execution results are in [testing.md](testing.md).

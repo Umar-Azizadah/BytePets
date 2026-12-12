@@ -241,3 +241,15 @@ Stop after completing Step 8.
 ```
 
 **Significant outcomes:** Implemented the JavaFX adoption/pet screens, pastel CSS, supplied-sprite viewport/Timeline animations and decorated accessory layers. All input routes through PetSession; Observer callbacks redraw completed values; animations never change gameplay or block input. Final terminal Maven run passed 203 cases (six new JavaFX acceptance and two sprite-boundary cases) with no failures/errors/skips. Inspected rendered screens/clip previews and corrected adoption overflow and sleeping accessory anchors. Updated affected docs and only Class/Sequence UML sources/previews. Original artwork, gameplay/backend code and dependencies are unchanged. Asset source/license details remain unconfirmed. Stopped after Step 8; final manual/restart/fresh-checkout checks and initial tagging remain Step 9.
+
+## P-013 — Verify and preserve the initial implementation
+
+**Purpose:** Complete Step 9 integrated acceptance and outside-IDE build/run verification, then preserve the verified initial version.
+
+**Actual prompt:**
+
+```text
+Proceed with Step 9 of PART1_PLAN.md. Follow AGENTS.md, run integrated acceptance checks, verify build/run outside IntelliJ, maintain the prompt log and relevant docs, and tag part1-initial once verification passes.
+```
+
+**Significant outcomes:** Verified a fresh local checkout with offline Maven clean/test (203 cases, no failures/errors/skips) and standalone GUI launches. Checked both characters, exact bonuses, native keyboard input, accessories/Undo, failed-load preservation, Kirby's full zero-resource recovery and real process-restart/load. Fixed a clipped replacement warning in commit 9e97477 and added regression assertions; repeated the clean build and inspected the fixed dialog. Reconciled affected pattern explanations and Activity/architecture diagrams. Preserved the verified initial application with `part1-initial`; no post-baseline refactoring or Step 10 work. Asset attribution details remain unconfirmed.

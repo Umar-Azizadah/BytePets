@@ -4,7 +4,7 @@ Actor: local player. [Project design specifications](architecture.md#project-des
 
 Shared contract: successful domain mutation captures a prior snapshot, commits effects, derives mood/appearance and publishes once. Failure/no-op preserves model/history and returns feedback separately from the stored successful message. See [action/history contract](architecture.md#action-and-history-contract).
 
-PetSession implements this contract for feed/play/rest/accessory changes, with one-level undo and read-only notifications. It creates commands internally so callers need no mutable Pet access. Save/Load are session operations outside command history. Step 8 wires all eight use cases to JavaFX controls; final integrated/manual checks remain Step 9.
+PetSession implements this contract for feed/play/rest/accessory changes, with one-level undo and read-only notifications. It creates commands internally so callers need no mutable Pet access. Save/Load are session operations outside command history. Step 8 wires all eight use cases to JavaFX controls; [Step 9 evidence](testing.md#step-9-integrated-verification--december-11-2026) records integrated verification.
 
 ## UC-01 Adopt or replace
 

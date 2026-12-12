@@ -94,3 +94,33 @@ Final terminal command: `.\mvnw.cmd -o -B test` with the configured JDK 25. **20
 These tests open short-lived windows from Maven and use temporary saves; no IntelliJ control, external test library or gameplay change was needed. Screenshots/contact sheets are ignored under `target/ui-review/`; log: `target/step8-test.log`. Existing observer-failure warning is deliberate. JavaFX also reports its test-classpath/unnamed-module and native-access warnings; the UI tests complete successfully. Production Maven launch retains its existing module native-access option.
 
 Control-level tests and rendered-image inspection do not claim full manual keyboard traversal, every intermediate animation frame, actual process-restart persistence or fresh-checkout acceptance. Those remain Step 9. Source review confirms native keyboard-focusable controls/default Adopt button, visible focus CSS and numeric/text feedback; animations contain no session/domain mutation. Only Class/Sequence diagrams require changes for presentation participants and visual-only playback; the other diagram sources/previews remain untouched. No initial tag or refactoring was performed.
+
+## Step 9 integrated verification — December 11, 2026
+
+Verified the committed application in a fresh local clone at `target/step9-checkout`, outside IntelliJ. Initial source `c72fa7b`; final source **`9e97477e2612b9191d86bca305f30eb307a7348e`**. The latter fixes a clipped replacement warning and adds assertions to the existing confirmation tests; no gameplay or architecture change. The final checkout was clean. JDK 25 and Maven wrapper 3.9.16 used cached dependencies.
+
+Commands from that checkout:
+
+```powershell
+.\mvnw.cmd -o -B clean test
+# For isolated GUI saves, set this only in the verification shell:
+$env:JAVA_TOOL_OPTIONS = '-Duser.home=C:/Users/umara/BytePets/target/step9-player'
+.\mvnw.cmd -o -B '-Dmaven.repo.local=C:\Users\umara\.m2\repository' javafx:run
+```
+
+Final clean build: **203 cases, 0 failures, 0 errors, 0 skipped; BUILD SUCCESS**. This includes 31 application and six JavaFX acceptance cases. The first clean run on c72fa7b also passed; rerunning after the warning fix was necessary. All three standalone runs closed normally with BUILD SUCCESS/exit 0. Offline Maven mode verifies use of cached build dependencies; it does not claim that Windows networking was disabled. Default player saves were untouched.
+
+| Check | Actual result / acceptance evidence |
+| --- | --- |
+| S9-01 — complete automated suite | AC-01–09 boundaries, exact effects/bonuses, both-character recovery, notifications, defensive snapshots/layers, failures, Undo, adoption confirmation and persistence passed in the clean clone. Existing expected observer/JavaFX test warnings remain non-fatal. |
+| S9-02 — standalone Oshawott | Adopted Wave; displayed defaults 35/60/75/20. Feed produced hunger10/happiness65/coins15; Training produced hunger25/happiness85/energy55/coins22 (+7). Free Sleep produced energy85/hunger35; Undo restored energy55/hunger25 and prior successful message. Hat/Bow rendered; Undo availability matched history. |
+| S9-03 — actual process restart | Explicit Save of customized Wave, close JVM, launch again, Continue saved game. Restored hunger25/happiness85/energy55/coins22, both accessories and prior message; derived Happy, Undo disabled. Fixed build also loaded the same slot successfully. AC-08/11. |
+| S9-04 — standalone Kirby | Displayed 50/80/60/20 defaults; Feed produced hunger20/happiness85/coins15 (−30 hunger). Gentle Play produced hunger25/happiness90/energy55/coins17. Replacement adoption did not overwrite Wave's disk save. |
+| S9-05 — rejected load | Replaced only the isolated test slot with version2; Load displayed unsupported-version feedback and retained Kirby's stats and available Undo. Missing/malformed data and staged-write failure also passed automated tests. AC-07/08. |
+| S9-06 — worst-case GUI recovery | Loaded a documented Kirby fixture (energy0/coins0/hunger100/happiness100). Feed rejected; Tired blocked play. Four free Sleeps reached energy100; Hungry blocked Training with clear text and preserved Undo. Five Gentle Plays reached coins10/energy75 despite hunger100/happiness100. Two feeds reached coins0/hunger40/Happy; Training then succeeded (coins6/energy55/hunger55). No Undo/Load/replacement during the recovery sequence. Both types' exact recovery paths passed integrated session tests. AC-04/05/10. |
+| S9-07 — keyboard, layout and confirmation | Native Tab/Shift+Tab moved focus, Space toggled Hat/Bow and invoked Play/Undo, arrows selected the Strategy, and nickname Enter opened confirmation. Both pastel screens, meters/numbers, text feedback and focus outlines inspected at the intended window size. A clipped warning was found, fixed in 9e97477, and visually rechecked; Cancel then Back retained Wave's saved view. AC-09/10. |
+| S9-08 — design/repository review | Seven pattern mappings agree with code; domain/application remain free of JavaFX and domain free of file I/O. Activity/architecture diagrams now describe immediate Sleep and visual-only playback with actual sprite assets. The original assignment is ignored and absent from tracked history; verification output and isolated saves remain ignored. |
+
+Native GUI checks used the Computer Use skill, not IntelliJ automation. Logs remain ignored at `target/step9-clean-test.log`, `target/step9-final-clean-test.log` and `target/step9-run1.log` through `step9-run3.log`; final Surefire reports are in the clone's `target/surefire-reports/`.
+
+Step 9 functional verification passes. `part1-initial` preserves this application with the verification documentation; the tag's source/build inputs match 9e97477. Asset author/source/license confirmation remains a submission/redistribution item in [assets.md](assets.md); refactoring and final-version/fresh-checkout revalidation remain later roadmap steps. These checks do not claim exhaustive human usability testing or inspection of every intermediate sprite frame.

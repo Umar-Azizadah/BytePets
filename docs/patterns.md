@@ -11,7 +11,7 @@
 
 The inherited `adopt(name)` entry point delegates to a protected abstract factory method. Each concrete creator constructs a fresh Pet with its character's type and starting stats; the Pet constructor consistently enforces validity. Adoption callers can depend on PetCreator while the selected creator supplies character configuration. This demonstrates overridden creation behavior rather than a static switch factory.
 
-Tradeoff: two creator classes add a little structure for only two characters, but give each character's defaults a clear location and demonstrate the required pattern without unnecessary Pet subclasses. The adoption UI will select the creator in Step 8.
+Tradeoff: two creator classes add a little structure for only two characters, but give each character's defaults a clear location and demonstrate the required pattern without unnecessary Pet subclasses. PetSession selects the creator when the UI requests adoption.
 
 ## State — implemented in Step 5
 
@@ -23,9 +23,9 @@ Mood changes behavior: the same Training request succeeds in Happy and is reject
 
 [PlayStrategy](../src/main/java/bytepets/domain/play/PlayStrategy.java) supplies an activity name, energy cost and immutable [PlayEffects](../src/main/java/bytepets/domain/play/PlayEffects.java). [TrainingStrategy](../src/main/java/bytepets/domain/play/TrainingStrategy.java) and [GentlePlayStrategy](../src/main/java/bytepets/domain/play/GentlePlayStrategy.java) provide the two activities. Pet.play accepts the selected Strategy, applies its values and enforces model invariants and character bonuses.
 
-Activities can be switched on the same Pet without an activity switch inside the UI. State decides permission; Strategy supplies costs/rewards; Pet performs mutation. Keeping the two bonuses as focused Pet checks avoids a second hierarchy. PlayEffects adds one plain record so strategies need no access to mutable Pet fields.
+The UI selects a Strategy; its numeric effects remain outside presentation code. State decides permission; Strategy supplies costs/rewards; Pet performs mutation. Keeping the two bonuses as focused Pet checks avoids a second hierarchy. PlayEffects adds one plain record so strategies need no access to mutable Pet fields.
 
-Tests: [PetMoodTest](../src/test/java/bytepets/domain/PetMoodTest.java), [PetPlayTest](../src/test/java/bytepets/domain/PetPlayTest.java) and [PlayStrategyTest](../src/test/java/bytepets/domain/play/PlayStrategyTest.java). The [Class](uml/class.puml), [Activity](uml/activity.puml) and [Sequence](uml/sequence.puml) views distinguish the implemented domain from target application flows.
+Tests: [PetMoodTest](../src/test/java/bytepets/domain/PetMoodTest.java), [PetPlayTest](../src/test/java/bytepets/domain/PetPlayTest.java) and [PlayStrategyTest](../src/test/java/bytepets/domain/play/PlayStrategyTest.java). The [Class](uml/class.puml), [Activity](uml/activity.puml) and [Sequence](uml/sequence.puml) views show the mutation, notification and visual playback flow.
 
 ## Command — implemented in Step 6
 
@@ -53,4 +53,4 @@ Evidence: [CommandManagerTest](../src/test/java/bytepets/application/CommandMana
 
 PetViewData builds Base → Hat → Bow from selected IDs on every view creation. This supports combinations without separate classes for every dressed character and prevents stale appearance after Undo/Load. The wrappers decorate appearance, not the mutable Pet. The tradeoff is a few small classes; AppearanceLayer is only a plain rendering ID, with no JavaFX dependency.
 
-[PetAppearanceTest](../src/test/java/bytepets/domain/appearance/PetAppearanceTest.java) verifies actual delegation to a custom component, not only output strings. [PetAccessoryTest](../src/test/java/bytepets/domain/PetAccessoryTest.java), [PetCustomizationAcceptanceTest](../src/test/java/bytepets/application/PetCustomizationAcceptanceTest.java) and [PetPersistenceAcceptanceTest](../src/test/java/bytepets/application/PetPersistenceAcceptanceTest.java) cover composition order, immutable views, Undo and loaded appearance. All seven patterns now have implementation evidence; the gameplay UI renders these layers, while final integrated verification remains Step 9. Responsibilities stay as specified in [plan Section 5](PART1_PLAN.md#5-seven-design-patterns-implementation-and-justification).
+[PetAppearanceTest](../src/test/java/bytepets/domain/appearance/PetAppearanceTest.java) verifies actual delegation to a custom component, not only output strings. [PetAccessoryTest](../src/test/java/bytepets/domain/PetAccessoryTest.java), [PetCustomizationAcceptanceTest](../src/test/java/bytepets/application/PetCustomizationAcceptanceTest.java) and [PetPersistenceAcceptanceTest](../src/test/java/bytepets/application/PetPersistenceAcceptanceTest.java) cover composition order, immutable views, Undo and loaded appearance. All seven patterns now have implementation evidence; the gameplay UI renders these layers, with integrated verification recorded in testing.md. Responsibilities stay as specified in [plan Section 5](PART1_PLAN.md#5-seven-design-patterns-implementation-and-justification).
