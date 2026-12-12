@@ -124,3 +124,5 @@ Final clean build: **203 cases, 0 failures, 0 errors, 0 skipped; BUILD SUCCESS**
 Native GUI checks used the Computer Use skill, not IntelliJ automation. Logs remain ignored at `target/step9-clean-test.log`, `target/step9-final-clean-test.log` and `target/step9-run1.log` through `step9-run3.log`; final Surefire reports are in the clone's `target/surefire-reports/`.
 
 Step 9 functional verification passes. `part1-initial` preserves this application with the verification documentation; the tag's source/build inputs match 9e97477. Asset author/source/license confirmation remains a submission/redistribution item in [assets.md](assets.md); refactoring and final-version/fresh-checkout revalidation remain later roadmap steps. These checks do not claim exhaustive human usability testing or inspection of every intermediate sprite frame.
+
+Local annotated tag: `part1-initial` → `05f3a10f53e4447f0f33b71559c343dd47e3ddc3`. Publication to the existing GitHub remote is pending explicit user approval after automatic approval review rejected that transfer. No branch/tag push occurred; the baseline tag is unchanged.

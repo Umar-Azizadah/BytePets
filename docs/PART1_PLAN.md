@@ -1,6 +1,6 @@
 # BytePets — Part 1 plan
 
-Status: Steps 1–9 and the design checkpoint are complete. Integrated tests, clean-checkout build and standalone/restart checks pass; `part1-initial` preserves the working application before refactoring. Step 10 requires developer-selected refactoring and has not begun.
+Status: Steps 1–9 functional verification and the design checkpoint are complete. Integrated tests, clean-checkout build and standalone/restart checks pass; local tag `part1-initial` preserves the working application before refactoring. Publishing the tag remains pending explicit approval for the GitHub transfer. Step 10 requires developer-selected refactoring and has not begun.
 
 ## 1. Assignment requirements and their evidence
 
