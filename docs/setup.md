@@ -28,8 +28,9 @@ Verified on this machine: the project initially inherited OpenJDK 27. It now use
 ## 3. What the files do
 
 - `pom.xml`: declares the JDK release, JavaFX dependency, test-only JUnit dependency and build/test/run plugins. JavaFX Controls brings its Base/Graphics dependencies and platform libraries through Maven.
-- `BytePetsApp.start(...)`: creates a small scene, attaches CSS and displays a Stage (desktop window). The button checks event handling, not pet gameplay.
+- `BytePetsApp.start(...)`: wires the repository, session and PetController, attaches CSS and opens the 900 × 650 adoption/pet interface. PetSprite owns visual-only sprite playback.
 - `ApplicationResourcesTest`: confirms the required CSS can be loaded from the runtime classpath. It runs through JUnit 5 without opening a GUI.
+- `PetUiAcceptanceTest`: opens short-lived JavaFX windows from the terminal test run and exercises real controls with temporary saves. Full `test` now requires an available desktop session; use `-Dtest='!PetUiAcceptanceTest'` only when deliberately running the non-GUI subset, and report that limitation.
 - `mvnw.cmd`, `mvnw`, `.mvn/wrapper/`: standard Apache Maven wrapper bootstrap files, not a custom launcher or installer.
 - `--enable-native-access=javafx.graphics`: lets JavaFX call the native desktop libraries on this JDK; it is scoped to the JavaFX graphics module.
 

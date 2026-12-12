@@ -2,7 +2,7 @@
 
 CS3560 final project, Part 1: a single-process JavaFX virtual pet application. Repository: [Umar-Azizadah/BytePets](https://github.com/Umar-Azizadah/BytePets).
 
-**Current stage:** roadmap Steps 1–7 complete. The tested backend includes all seven patterns, accessory customization, undo and local Save/Load. The window still checks JavaFX setup only. Next is Step 8: the adoption and pet screens.
+**Current stage:** roadmap Steps 1–8 complete. The JavaFX adoption and pet screens integrate all seven patterns, sprite animations, accessories, Undo and local Save/Load. Step 9 integrated acceptance and initial-version preservation remain pending.
 
 ## Windows quick start
 
@@ -38,6 +38,7 @@ Local storage uses one explicit slot at `user.home/.bytepets/pet.properties` (no
 
 - [Approved Part 1 plan and requirement mapping](docs/PART1_PLAN.md)
 - [Context and requirements](docs/requirements.md), [use cases](docs/use-cases.md)
+- [UI design](docs/ui-design.md), [supplied artwork and attribution](docs/assets.md)
 - [Architecture and UML design specifications](docs/architecture.md), [acceptance criteria](docs/acceptance-criteria.md), [pattern implementation](docs/patterns.md), [verification results](docs/testing.md)
 - [Refactoring evidence policy](docs/refactoring.md), [actual AI prompts](docs/ai/prompts.md)
 

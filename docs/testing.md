@@ -77,3 +77,20 @@ Executed `.\mvnw.cmd -o -B test` with JDK 25: **195 tests, 0 failures, 0 errors,
 Tests use temporary paths, never the player's default save. A reproducible UTF-8 encoding failure verifies that a failed staging write leaves the previous bytes usable and cleans up its temporary file. Repeated atomic replacement passed on this Windows filesystem. The unsupported-atomic-move branch is guarded conservatively but was not forced in tests. Fresh backend sessions verify persistence independently of the current model; actual GUI/process-restart acceptance remains pending.
 
 Only Class and Sequence UML sources/previews changed to reflect accessory snapshots, decorated view layers and repository/session APIs. Rendered with the existing PlantUML tool and visually inspected PNG previews. No build dependency, gameplay rule or other diagram changed. All seven patterns now have backend implementations; Step 8 integrates the gameplay UI. Full test output is in ignored `target/step7-test.log` and Surefire reports in `target/surefire-reports/`.
+
+## Step 8 JavaFX verification — December 11, 2026
+
+Final terminal command: `.\mvnw.cmd -o -B test` with the configured JDK 25. **203 cases, 0 failures, 0 errors, 0 skipped; BUILD SUCCESS**. The prior 195 cases passed with six new JavaFX acceptance cases and two sprite-boundary cases. Earlier 201-case and focused four-case UI runs also passed; inspection then prompted a smaller adoption preview, a window-fit assertion, adjusted sleeping accessory anchors and additional mood/playback checks.
+
+| Suite/check | Evidence |
+| --- | --- |
+| `PetUiAcceptanceTest` — two character cases | Actual JavaFX Stage/controls on the FX thread: initial layout fits; selection/name errors; nickname Enter handler; feed/both plays/sleep; decorated accessories; Undo/prior message; Save/Load/history reset; Back; canceled/confirmed replacement and unchanged disk save |
+| `PetUiAcceptanceTest` — failure case | Missing Load on adoption and pet screens; blocked play preserves model/history and displays reason; subsequent Undo renders restored values |
+| `PetUiAcceptanceTest` — playback case | A real Timeline changes the ImageView viewport; Sleep effects are immediate; playback returns to idle without further model mutation |
+| `PetUiAcceptanceTest` — two mood cases | Temporary saved boundary fixtures load Tired; free Sleep works; rendering selects Hungry; Training rejects unchanged; Gentle Play earns coins and starts its visual clip |
+| `SpriteFramesTest` — two cases | Both supplied sheets decode with transparency; every clip viewport lies inside its source image |
+| Visual inspection | Rendered adoption, both decorated pet screens and seven first-frame clip previews per character inspected; no image/background editing. Adoption overflow and Oshawott sleeping Hat overlap corrected before final run |
+
+These tests open short-lived windows from Maven and use temporary saves; no IntelliJ control, external test library or gameplay change was needed. Screenshots/contact sheets are ignored under `target/ui-review/`; log: `target/step8-test.log`. Existing observer-failure warning is deliberate. JavaFX also reports its test-classpath/unnamed-module and native-access warnings; the UI tests complete successfully. Production Maven launch retains its existing module native-access option.
+
+Control-level tests and rendered-image inspection do not claim full manual keyboard traversal, every intermediate animation frame, actual process-restart persistence or fresh-checkout acceptance. Those remain Step 9. Source review confirms native keyboard-focusable controls/default Adopt button, visible focus CSS and numeric/text feedback; animations contain no session/domain mutation. Only Class/Sequence diagrams require changes for presentation participants and visual-only playback; the other diagram sources/previews remain untouched. No initial tag or refactoring was performed.

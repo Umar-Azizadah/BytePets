@@ -217,3 +217,27 @@ Proceed with Step 7: implement accessories, Decorator, and local saving/loading 
 ```
 
 **Significant outcomes:** Implemented free Hat/Bow commands, defensive accessory snapshots/views, recursive appearance decorators and version-1 UTF-8 Properties persistence. Save preserves history; validated Load resets it and publishes once; failed loads/writes preserve current progress and the prior save. Maven passed 195 cases, including 31 application acceptance cases, with no failures/errors/skips. Updated affected documentation and only Class/Sequence UML sources/previews for concrete APIs. No new dependencies; gameplay UI remains Step 8 and GUI/restart checks remain pending.
+
+## P-012 — Implement the JavaFX UI
+
+**Purpose:** Complete Step 8 with the specified two-screen presentation, supplied sprite animations and existing application operations.
+
+**Actual prompt:**
+
+```text
+Proceed with Step 8 of PART1_PLAN.md.
+
+Implement the JavaFX UI using the supplied UI design specifications in docs/ui-design.md, existing UML diagrams, requirements, use cases, and acceptance criteria.
+
+Build the adoption screen and main pet screen with a minimal, polished, pastel pixel-art aesthetic. Use the supplied Oshawott and Kirby sprite sheets to implement simple idle, feeding, gentle play, training, hungry, tired, and sleeping animations.
+
+Use JavaFX CSS, ImageView, Rectangle2D, and Timeline. Keep animations purely visual and separate from gameplay logic. Integrate the existing accessory decorators, commands, undo functionality, Observer notifications, and save/load operations.
+
+Follow AGENTS.md. Preserve the existing gameplay rules, architecture, and seven design patterns. Avoid unnecessary dependencies, redundant verification, and scope expansion.
+
+Maintain the prompt log and update only relevant documentation and UML diagrams. Use terminal commands for builds and tests rather than controlling IntelliJ.
+
+Stop after completing Step 8.
+```
+
+**Significant outcomes:** Implemented the JavaFX adoption/pet screens, pastel CSS, supplied-sprite viewport/Timeline animations and decorated accessory layers. All input routes through PetSession; Observer callbacks redraw completed values; animations never change gameplay or block input. Final terminal Maven run passed 203 cases (six new JavaFX acceptance and two sprite-boundary cases) with no failures/errors/skips. Inspected rendered screens/clip previews and corrected adoption overflow and sleeping accessory anchors. Updated affected docs and only Class/Sequence UML sources/previews. Original artwork, gameplay/backend code and dependencies are unchanged. Asset source/license details remain unconfirmed. Stopped after Step 8; final manual/restart/fresh-checkout checks and initial tagging remain Step 9.

@@ -4,7 +4,7 @@
 
 Baseline: [PART1_PLAN.md](PART1_PLAN.md), Sections 2–7 and 10, and the local professor assignment `docs/assignment/CS_2026_Final.docx`. Implementation snapshot before these specifications: commit `41ddb1e7154a221424935cfacfde620ed15b36f2`. The original assignment stays local and ignored by Git.
 
-The project's design specifications comprise the [requirements](requirements.md), [use cases](use-cases.md), [acceptance criteria](acceptance-criteria.md), architecture and UML views below. Reference them before implementing remaining features and use the acceptance criteria to verify behavior. The design checkpoint and Steps 1–7 are complete. Next is Step 8; architecture, patterns and scope remain as specified.
+The project's design specifications comprise the [requirements](requirements.md), [use cases](use-cases.md), [acceptance criteria](acceptance-criteria.md), [UI design](ui-design.md), architecture and UML views below. The design checkpoint and Steps 1–8 are complete; Step 9 integrated acceptance remains pending. Architecture, patterns and scope remain as specified.
 
 | View | Individual PlantUML source | Preview |
 | --- | --- | --- |
@@ -16,7 +16,7 @@ The project's design specifications comprise the [requirements](requirements.md)
 
 ## Current versus intended design
 
-Steps 1–4 preceded these design specifications. Step 5 implemented State/Strategy play, and Step 6 added commands/history/notifications. Step 7 completes accessory commands, Decorator appearance and local persistence, including accessory snapshots and session Save/Load. Existing gameplay rules and immutable identity are preserved. BytePetsApp still shows setup only; gameplay UI integration remains Step 8. Execution results are in [testing.md](testing.md).
+Steps 1–4 preceded these design specifications. Steps 5–7 implemented the remaining patterns, session operations and persistence. Step 8 adds the two-screen JavaFX presentation. Existing gameplay rules and immutable identity are preserved. Execution results are in [testing.md](testing.md).
 
 ## Boundaries and responsibilities
 
@@ -33,6 +33,12 @@ One non-modular Maven project runs one JavaFX JVM. BytePetsApp explicitly wires 
 | `domain.appearance` | PetAppearance, BaseAppearance, abstract AccessoryDecorator, HatDecorator/BowDecorator recursively compose descriptions/plain visual layers; JavaFX renders layers. |
 | `domain.observer` | Toolkit-independent PetListener. Session publishes a read-only/defensively copied view, not mutable Pet access; a small value representation suffices. |
 | `persistence` | PetSaveRepository validates Properties and stages file replacement; no UI or history control. |
+
+## JavaFX presentation
+
+BytePetsApp explicitly wires PetSaveRepository → PetSession → PetController. The controller subscribes once as PetListener and renders detached values into PetView; AdoptionView collects selection/nickname and previews both characters. New Pet opens adoption without changing the active model; Back and canceled confirmation preserve it. Actions call only session operations. Failed operations and Save display separate feedback; Undo redraws the restored successful message. Closing the application unsubscribes and stops playback.
+
+PetSprite uses cached local Images, unsmoothed ImageViews, Rectangle2D crops from SpriteFrames and one Timeline per visible pet. Idle/mood loops repeat; successful action clips run twice (roughly 1–2.4 seconds), then return to the latest mood. A new rendered change cancels previous playback. Hidden views stop their Timelines. No animation callback changes Pet, blocks input or adds a sleeping gameplay state. Decorated AppearanceLayer values control separate Hat/Bow ImageViews. CSS supplies the pastel cards, accent colors and visible keyboard focus; source art is unchanged. [Asset notes](assets.md) record supplied files and attribution status.
 
 ## Implemented mood and play flow
 

@@ -2,6 +2,7 @@
 title BytePets - Training and subsequent Undo
 actor Player
 participant "PetController\nPetListener" as UI
+participant "PetSprite\nvisual Timeline" as Sprite
 participant PetSession as Session
 participant CommandManager as Manager
 participant PlayCommand as Command
@@ -56,7 +57,13 @@ else accepted
   Session -> Session : build decorated PetViewData (canUndo = true)
   Session -> UI : onChanged(view) [once]
   UI -> UI : redraw stats/mood/appearance/message
+  UI -> Sprite : show(type, mood, decorated layers)
   Session --> UI : success(message)
+  UI -> Sprite : action(TRAINING)
+  note right of Sprite
+    Brief visual playback, then current mood loop.
+    No gameplay mutation or input lock.
+  end note
 end
 opt Player requests Undo (prior slot may survive rejection)
   Player -> UI : Undo
@@ -72,6 +79,7 @@ opt Player requests Undo (prior slot may survive rejection)
     Session -> Session : rebuild decorated PetViewData (canUndo = false)
     Session -> UI : onChanged(view) [once]
     UI -> UI : render restored layers and prior message
+    UI -> Sprite : show(restored type, mood, layers)
     Session --> UI : success(Last action undone)
   else no snapshot
     Manager --> Session : unavailable
@@ -81,7 +89,7 @@ end
 legend bottom
 Session constructs receiver-bound commands; UI needs no mutable Pet access.
 PetViewData contains detached values and Undo availability before notification.
-Decorated layers rebuild from restored accessory IDs; gameplay UI remains target work.
+Decorated layers rebuild from restored accessory IDs; fresh rendering cancels old playback.
 The State participant represents the current State role after resolution.
 endlegend
 @enduml

@@ -4,7 +4,23 @@ left to right direction
 skinparam classAttributeIconSize 0
 hide empty members
 package "bytepets.ui" {
-  class PetController
+  class PetController {
+    root(): StackPane
+    onChanged(view)
+    close()
+  }
+  class AdoptionView
+  class PetView {
+    render(view)
+  }
+  class PetSprite {
+    show(type, mood, layers)
+    action(clip)
+    close()
+  }
+  class SpriteFrames {
+    {static} frames(type, clip): List<Rectangle2D>
+  }
 }
 package "bytepets.application" {
   class PetSession {
@@ -151,6 +167,12 @@ package "bytepets.persistence" {
   }
 }
 PetController ..|> PetListener
+PetController *-- AdoptionView : selection / confirmation input
+PetController *-- PetView : completed view rendering
+AdoptionView *-- PetSprite : two idle previews
+PetView *-- PetSprite : animated base / accessory layers
+PetSprite ..> SpriteFrames : viewport coordinates
+PetSprite ..> AppearanceLayer : visible layers from decorators
 PetController --> PetSession
 PetController ..> PetViewData : renders description / plain layers
 PetSession "1" *-- "0..1" Pet : active
@@ -207,7 +229,7 @@ end note
 legend bottom
 Existing labels identify domain types present before the application layer.
 Session, commands, snapshots, observers, decorators and persistence are implemented.
-PetController/gameplay UI remain planned; view values include decorated layers.
+PetSprite owns ImageViews and a Timeline; animation completion never changes gameplay.
 Operations show responsibilities, not frozen Java signatures.
 Composition root and incidental views omitted for readability.
 endlegend

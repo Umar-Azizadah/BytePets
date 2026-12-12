@@ -1,6 +1,6 @@
 # BytePets — Part 1 plan
 
-Status: Steps 1–7 and the design checkpoint are complete. Accessories use Decorator and the command/history path; validated local saving/loading is implemented. All seven patterns have backend implementations with unit and application acceptance tests. The UI remains the setup screen. Next: Step 8 (two-screen gameplay UI).
+Status: Steps 1–8 and the design checkpoint are complete. The two-screen JavaFX UI integrates the existing patterns and operations, with visual-only sprite animations. Step 9 integrated acceptance and initial-version preservation remain pending.
 
 ## 1. Assignment requirements and their evidence
 
@@ -258,7 +258,7 @@ Each refactoring entry: original issue → before commit/file → after commit/f
 
 ## 10. Development roadmap and design checkpoint
 
-Progress as of December 11, 2026: Steps 1–7 complete. Step 7 adds free Hat/Bow commands, defensive accessory snapshots/views, recursive appearance decorators and validated version-1 local saves. The Maven run passed 195 cases, including 31 application acceptance cases, with no failures/errors/skips; details and historical results remain in `testing.md`. Only Class/Sequence UML needed concrete API updates. Next is Step 8 UI integration; GUI acceptance and actual restart/load checks remain pending. No `part1-initial` tag yet; the complete application must exist first.
+Progress as of December 11, 2026: Steps 1–8 complete. Step 8 implements AdoptionView/PetView/PetController, supplied sprite playback and accessory layers using the existing session API. The final Maven run passed 203 cases: 195 existing, six JavaFX acceptance and two sprite-boundary cases. Rendered UI previews were inspected; Class/Sequence UML reflects presentation participants and visual playback. Step 9 integrated/manual acceptance, actual process-restart/fresh-checkout checks and `part1-initial` remain pending. No tag or refactoring was performed. Historical results remain in `testing.md`.
 
 **Design checkpoint — complete:** reviewed [requirements](requirements.md), [use cases](use-cases.md), [acceptance criteria](acceptance-criteria.md), [architecture](architecture.md) and all five [UML views](architecture.md#project-design-specifications). These are the project's design specifications for remaining implementation. Reference the relevant artifacts before each feature and maintain their consistency with the code. This checkpoint followed Steps 1–4 and introduced no application changes itself; Step 5 was subsequently implemented from those specifications.
 
