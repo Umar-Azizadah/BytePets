@@ -7,7 +7,8 @@ The application uses a stylized JavaFX interface with animated pixel-art sprites
 
 **Current stage:** roadmap Steps 1–11 complete. The refactored application passed all 203 tests and Maven launch/shutdown from a fresh local checkout. Local tags `part1-initial` and `part1-final` preserve the before/after versions.See [refactoring evidence](docs/refactoring.md#step-10-implementation-evidence--december-11-2026) and [test results](docs/testing.md).
 
-## VIDEO LINK FOR PART 1 and 2
+## Video Demonstration
+[Combined Video of part 1 and 2](https://www.youtube.com/watch?v=ytZkuVCl4Jk)
 
 ## Windows quick start
 
