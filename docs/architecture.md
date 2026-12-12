@@ -4,7 +4,7 @@
 
 Baseline: [PART1_PLAN.md](PART1_PLAN.md), Sections 2–7 and 10, and the local professor assignment `docs/assignment/CS_2026_Final.docx`. Implementation snapshot before these specifications: commit `41ddb1e7154a221424935cfacfde620ed15b36f2`. The original assignment stays local and ignored by Git.
 
-The project's design specifications comprise the [requirements](requirements.md), [use cases](use-cases.md), [acceptance criteria](acceptance-criteria.md), [UI design](ui-design.md), architecture and UML views below. The design checkpoint and Steps 1–10 are complete; verification and refactoring evidence are in [testing.md](testing.md) and [refactoring.md](refactoring.md). Architecture, patterns and scope remain as specified.
+The project's design specifications comprise the [requirements](requirements.md), [use cases](use-cases.md), [acceptance criteria](acceptance-criteria.md), [UI design](ui-design.md), architecture and UML views below. The design checkpoint and Steps 1–11 are complete; final verification and refactoring evidence are in [testing.md](testing.md) and [refactoring.md](refactoring.md). Architecture, patterns and scope remain as specified; the final review required no diagram changes.
 
 | View | Individual PlantUML source | Preview |
 | --- | --- | --- |

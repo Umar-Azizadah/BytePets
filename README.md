@@ -2,7 +2,7 @@
 
 CS3560 final project, Part 1: a single-process JavaFX virtual pet application. Repository: [Umar-Azizadah/BytePets](https://github.com/Umar-Azizadah/BytePets).
 
-**Current stage:** roadmap Steps 1–10 complete. The approved controller/activity-selection refactorings passed all 203 tests and a focused UI check. `part1-initial` still preserves the pre-refactoring version; Step 11 final verification/tagging remains pending. See [refactoring evidence](docs/refactoring.md#step-10-implementation-evidence--december-11-2026) and [test results](docs/testing.md).
+**Current stage:** roadmap Steps 1–11 complete. The refactored application passed all 203 tests and Maven launch/shutdown from a fresh local checkout. Local tags `part1-initial` and `part1-final` preserve the before/after versions. Video/submission preparation remains. See [refactoring evidence](docs/refactoring.md#step-10-implementation-evidence--december-11-2026) and [test results](docs/testing.md).
 
 ## Windows quick start
 
@@ -25,7 +25,7 @@ The first wrapper run downloads Maven; the first build downloads dependencies. C
 
 See [Windows and IntelliJ setup](docs/setup.md) for the exact IDE steps and troubleshooting. The JDK path above is machine-specific; do not copy it unchanged on another computer.
 
-Local storage uses one explicit slot at `user.home/.bytepets/pet.properties` (normally `.bytepets` inside your Windows user folder). Save writes the current pet; successful Load restores it and clears Undo. The backend provides these operations now; their screen controls arrive in Step 8. Tests use isolated temporary paths rather than this personal save slot.
+Local storage uses one explicit slot at `user.home/.bytepets/pet.properties` (normally `.bytepets` inside your Windows user folder). The pet screen provides Save/Load; successful Load restores the pet and clears Undo. Tests use isolated temporary paths rather than this personal save slot.
 
 ## Build choices
 

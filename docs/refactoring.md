@@ -57,3 +57,7 @@ Planned verification after implementation: run the documented `.\mvnw.cmd clean 
 **Design impact.** Only the Class source/SVG changed, adding PlayActivity and its selection/Strategy/clip relationships. Architecture prose documents the private methods and UI mapping; the monolithic boundary and other UML flows are unchanged. Domain, application, persistence, sprites, CSS, dependencies, save format and all seven pattern participants are unchanged. Step 11/final tagging has not begun.
 
 Review the focused history with `git show 4aae9c7`, `git show ed50a13`, or `git diff part1-initial..ed50a13 -- src`. The extraction commit was preserved first; the combined final implementation was then tested once successfully, rather than claiming an independent test run for each intermediate commit.
+
+## Final baseline — Step 11
+
+The final fresh-checkout build passed all 203 cases and Maven launch/graceful shutdown using terminal checks only. Local tag `part1-final` preserves that application and final evidence; `part1-initial` remains unchanged. Use `git diff part1-initial..part1-final -- src` for the final before/after comparison. [Step 11 results](testing.md#step-11-final-verification--december-11-2026) identify the verified source and limits. No further refactoring or application changes were made after ed50a13; publication and video/submission work remain separate.

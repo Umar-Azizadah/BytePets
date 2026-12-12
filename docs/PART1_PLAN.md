@@ -1,6 +1,6 @@
 # BytePets — Part 1 plan
 
-Status: Steps 1–10 and the design checkpoint are complete. The two approved UI refactorings passed all 203 tests and a focused rendering check; local tag `part1-initial` remains unchanged. Publishing it remains pending the earlier GitHub-transfer approval. Step 11 final verification/tagging has not begun.
+Status: Steps 1–11 and the design checkpoint are complete. Final clean-checkout tests (203 cases) and terminal-verified Maven launch/shutdown passed. Local tags `part1-initial` and `part1-final` preserve before/after versions; publishing remains pending explicit approval. Step 12 video/submission work has not begun.
 
 ## 1. Assignment requirements and their evidence
 
@@ -258,7 +258,7 @@ Each refactoring entry: original issue → before commit/file → after commit/f
 
 ## 10. Development roadmap and design checkpoint
 
-Progress as of December 11, 2026: Steps 1–10 complete. Step 9 preserved the verified initial application at `part1-initial` (05f3a10). Step 10 implements the developer's controller extraction and typed PlayActivity mapping in focused commits 4aae9c7 and ed50a13. Combined clean/test passed 203 cases; the activity dropdown was visually checked. Class UML and architecture prose reflect the UI mapping; other diagram flows remain unchanged. Actual before/after evidence and commands are in `refactoring.md` and `testing.md`. Step 11, final tagging and final submission checks remain pending; initial-tag publication and asset attribution confirmation are still outstanding.
+Progress as of December 11, 2026: Steps 1–11 complete. The initial tag remains at 05f3a10; focused refactoring commits are 4aae9c7 and ed50a13. Step 11 verified source b336fee in a fresh local checkout: all 203 tests passed, and Maven JavaFX launch/window detection/graceful shutdown passed using terminal checks only. Final docs/UML were reviewed; no diagram regeneration or application changes were needed. `part1-final` preserves the verified build inputs with final evidence. See `testing.md` and `refactoring.md`. Tag publication, asset attribution confirmation and video/submission work remain outstanding.
 
 **Design checkpoint — complete:** reviewed [requirements](requirements.md), [use cases](use-cases.md), [acceptance criteria](acceptance-criteria.md), [architecture](architecture.md) and all five [UML views](architecture.md#project-design-specifications). These are the project's design specifications for remaining implementation. Reference the relevant artifacts before each feature and maintain their consistency with the code. This checkpoint followed Steps 1–4 and introduced no application changes itself; Step 5 was subsequently implemented from those specifications.
 
@@ -279,18 +279,18 @@ Use the project design specifications for the remaining roadmap steps and keep d
 
 ## 11. Submission checklist and video outline
 
-Application and submission checks below are pending. Planning revisions, the prompt log, root guidance and assignment ignore rule are in place.
+Application/documentation checks below are verified through Step 11. Publication, asset attribution and video items remain pending.
 
-- [ ] Complete runnable monolithic BytePets application, with documented JDK prerequisites and Maven build/run instructions.
-- [ ] Context, scope, functional/quality requirements and detailed use cases.
-- [ ] Architecture and final request-to-response explanation.
-- [ ] Readable final UML sources and exported diagrams.
-- [ ] Seven authentic patterns, each named, located and justified against final code.
-- [ ] Unit AND acceptance tests included, executed and documented.
-- [ ] Actual AI prompts recorded with purpose and significant outcomes.
-- [ ] Initial implementation preserved; subsequent refactoring and benefits shown.
+- [x] Complete runnable monolithic BytePets application, with documented JDK prerequisites and Maven build/run instructions.
+- [x] Context, scope, functional/quality requirements and detailed use cases.
+- [x] Architecture and final request-to-response explanation.
+- [x] Readable final UML sources and exported diagrams.
+- [x] Seven authentic patterns, each named, located and justified against final code.
+- [x] Unit AND acceptance tests included, executed and documented.
+- [x] Actual AI prompts recorded with purpose and significant outcomes.
+- [x] Initial implementation preserved; subsequent refactoring and benefits shown.
 - [ ] GitHub source URL works for the grader; setup succeeds from clean checkout.
-- [ ] Fresh-checkout Maven launch and local persistence verified outside IntelliJ.
+- [x] Fresh-checkout Maven launch and local persistence verified outside IntelliJ (Step 9 restart/load; Step 11 final launch and automated persistence regression).
 - [ ] Assets documented; no secrets, machine-specific files or professor assignment document in public Git history.
 - [ ] Part 1 video demonstrates application and explains implementation/refactoring in 5 to under 10 minutes.
 - [ ] At whole-project submission: one video with clearly labeled Part 1 and Part 2, each under 10 minutes, total at most 20 minutes; include separate Part 2 source/setup/docs. Part 2 remains out of scope here.

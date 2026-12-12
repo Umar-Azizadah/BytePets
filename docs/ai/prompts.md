@@ -279,3 +279,22 @@ Stop after completing Step 10.
 ```
 
 **Significant outcomes:** Confirmed the unchanged local `part1-initial` tag at 05f3a10 preserves the pre-refactoring application. Extracted showPetView/bindPetActions/confirmReplacement in commit 4aae9c7; added package-private PlayActivity and typed/label-rendered selection in ed50a13. Strengthened the existing UI scenarios for exact activity effects/clips/defaults and one action/event after Back. The first clean attempt stopped on read-only objects in the generated Step 9 checkout; after removing that disposable checkout, clean/test passed all 203 cases with no failures/errors/skips. Focused Maven launch confirmed the dropdown labels/default/selection and normal shutdown. Updated actual before/after evidence, architecture prose and only Class UML/source preview. Gameplay/backend, seven patterns, dependencies and initial tag are preserved. No push, final tag or Step 11 work; initial-tag publication remains pending the earlier approval.
+
+## P-015 — Final verification and tag
+
+**Purpose:** Complete Step 11 using terminal checks only, then preserve the verified final version.
+
+**Actual prompts:**
+
+```text
+Proceed with Step 11 of PART1_PLAN.md. Simply and quickly verify, no need for using Computer Use feature 
+Stop after completing Step 10.
+```
+
+After clarification that this means completing Step 11 and stopping there, using terminal checks only:
+
+```text
+Yes
+```
+
+**Significant outcomes:** Fresh local checkout of b336fee passed offline Maven clean/test: 203 cases, no failures/errors/skips. Maven javafx:run exposed the identified checkout JVM's BytePets window and ended with BUILD SUCCESS/exit 0 after terminal-requested graceful closure. No Computer Use or new manual GUI inspection. Reviewed the five UML views and pattern/architecture mappings, checked SVG/link validity, and corrected stale documentation status/storage prose without application or diagram changes. Created local part1-final with the verified build inputs and final evidence; preserved part1-initial. No push or Step 12 work. The developer's untracked docs/video-guide.md remains untouched and outside the tag; publication and asset attribution are still pending.
