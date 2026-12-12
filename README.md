@@ -1,8 +1,13 @@
 # BytePets
 
 CS3560 final project, Part 1: a single-process JavaFX virtual pet application. Repository: [Umar-Azizadah/BytePets](https://github.com/Umar-Azizadah/BytePets).
+BytePets is a virtual pet desktop application inspired by retro virtual pet games. Users can adopt either Oshawott or Kirby, give their pet a nickname, and interact with their companion through feeding, training, gentle play, and sleeping.
+Each pet has hunger, happiness, energy, and coin statistics that change depending on the user's actions. Pets also have different moods that influence which activities they can perform. Users can customize their pet with accessories, undo their most recent successful action, and save or load their progress.
+The application uses a stylized JavaFX interface with animated pixel-art sprites and character-specific visual themes.
 
-**Current stage:** roadmap Steps 1–11 complete. The refactored application passed all 203 tests and Maven launch/shutdown from a fresh local checkout. Local tags `part1-initial` and `part1-final` preserve the before/after versions. Video/submission preparation remains. See [refactoring evidence](docs/refactoring.md#step-10-implementation-evidence--december-11-2026) and [test results](docs/testing.md).
+**Current stage:** roadmap Steps 1–11 complete. The refactored application passed all 203 tests and Maven launch/shutdown from a fresh local checkout. Local tags `part1-initial` and `part1-final` preserve the before/after versions.See [refactoring evidence](docs/refactoring.md#step-10-implementation-evidence--december-11-2026) and [test results](docs/testing.md).
+
+## VIDEO LINK FOR PART 1 and 2
 
 ## Windows quick start
 
