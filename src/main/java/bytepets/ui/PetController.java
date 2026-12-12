@@ -9,6 +9,8 @@ import bytepets.domain.play.GentlePlayStrategy;
 import bytepets.domain.play.TrainingStrategy;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
+import javafx.scene.control.Label;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import java.util.function.Supplier;
 
@@ -47,6 +49,12 @@ public final class PetController implements PetListener, AutoCloseable {
                     "Replace your current pet? Unsaved progress will be lost. The disk save stays unchanged.",
                     ButtonType.OK, ButtonType.CANCEL);
             confirmation.setTitle("Adopt a new friend"); confirmation.setHeaderText("Replace current pet?");
+            Label warning = new Label(confirmation.getContentText());
+            warning.setWrapText(true);
+            warning.setMaxWidth(440);
+            confirmation.getDialogPane().setContent(warning);
+            confirmation.getDialogPane().setPrefWidth(500);
+            confirmation.getDialogPane().setMinHeight(Region.USE_PREF_SIZE);
             confirmation.initOwner(root.getScene().getWindow());
             if (confirmation.showAndWait().orElse(ButtonType.CANCEL) != ButtonType.OK) return;
         }

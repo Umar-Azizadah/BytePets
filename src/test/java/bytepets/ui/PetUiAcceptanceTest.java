@@ -28,6 +28,7 @@ class PetUiAcceptanceTest {
     private PetController controller;
     private Stage stage;
     private PetSession session;
+    private Throwable dialogFailure;
 
     @BeforeAll static void toolkit() throws Exception {
         var ready = new CompletableFuture<Void>();
@@ -121,8 +122,10 @@ class PetUiAcceptanceTest {
             click(type == PetType.OSHAWOTT ? "choose-kirby" : "choose-oshawott");
             node("nickname", TextField.class).setText("Next");
             answerConfirmation(ButtonType.CANCEL); click("adopt");
+            assertNull(dialogFailure);
             assertEquals(beforeCancel, session.getView().orElseThrow());
             answerConfirmation(ButtonType.OK); click("adopt"); assertRendered();
+            assertNull(dialogFailure);
             assertEquals("Next", text("pet-name")); assertFalse(session.getView().orElseThrow().canUndo());
             click("load"); assertRendered(); assertEquals(saved.nickname(), text("pet-name"));
         });
@@ -153,7 +156,18 @@ class PetUiAcceptanceTest {
     private void answerConfirmation(ButtonType answer) {
         Platform.runLater(() -> Window.getWindows().stream().filter(window -> window != stage && window.isShowing())
                 .map(window -> window.getScene().getRoot()).filter(DialogPane.class::isInstance)
-                .map(DialogPane.class::cast).findFirst().ifPresent(pane -> ((Button) pane.lookupButton(answer)).fire()));
+                .map(DialogPane.class::cast).findFirst().ifPresent(pane -> {
+                    try {
+                        Label warning = assertInstanceOf(Label.class, pane.getContent());
+                        assertTrue(warning.isWrapText());
+                        assertTrue(warning.getText().contains("The disk save stays unchanged."));
+                        assertFalse(warning.isTextTruncated(), "Replacement warning must be fully readable");
+                    } catch (Throwable error) {
+                        dialogFailure = error;
+                    } finally {
+                        ((Button) pane.lookupButton(answer)).fire();
+                    }
+                }));
     }
 
     @Test void failuresKeepScreenProgressAndHistory() throws Exception {
