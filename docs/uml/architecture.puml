@@ -1,0 +1,39 @@
+@startuml
+title BytePets - monolithic architecture
+left to right direction
+actor "Local player" as Player
+node "Local computer" {
+  rectangle "BytePets - one JavaFX JVM / Maven application" {
+    component "BytePetsApp\nComposition root" as Root
+    component "ui\nAdoptionView, PetView\nPetController" as UI
+    component "application\nPetSession, CommandManager\ncommands, one-level history" as App
+    component "domain\nPet + rules, factories, states\nstrategies, memento, listener\nappearance decorators" as Domain
+    component "persistence\nPetSaveRepository\nProperties validation / staged write" as Store
+    artifact "Local CSS and\nattributed static art" as Assets
+  }
+  artifact "user.home/.bytepets/\npet.properties\nOne explicit save slot" as File
+}
+Player --> UI : input / visible feedback
+Root ..> UI : wires
+Root ..> App : wires
+Root ..> Store : wires
+UI --> App : calls / subscribes
+App --> Domain : domain operations
+App --> Store : explicit Save / Load
+Store --> Domain : map validated values
+Store --> File : read / staged replacement
+UI --> Assets : render
+note bottom of App
+Completed-change callbacks to subscribed UI;
+no JavaFX dependency in application/domain.
+end note
+note bottom of Domain
+No UI or file-I/O imports.
+Rules and bonuses stay here.
+end note
+legend bottom
+Target design; only setup UI, core Pet/actions and factories exist at Step 4.
+Packages share one process/deployment. No services, database or broker.
+Arrows show dependencies, not independently deployed components.
+endlegend
+@enduml

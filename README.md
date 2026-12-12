@@ -36,7 +36,7 @@ See [Windows and IntelliJ setup](docs/setup.md) for the exact IDE steps and trou
 
 - [Approved Part 1 plan and requirement mapping](docs/PART1_PLAN.md)
 - [Context and requirements](docs/requirements.md), [use cases](docs/use-cases.md)
-- [Architecture](docs/architecture.md), [pattern implementation](docs/patterns.md), [verification results](docs/testing.md)
+- [Architecture and UML design specifications](docs/architecture.md), [acceptance criteria](docs/acceptance-criteria.md), [pattern implementation](docs/patterns.md), [verification results](docs/testing.md)
 - [Refactoring evidence policy](docs/refactoring.md), [actual AI prompts](docs/ai/prompts.md)
 
 The professor's original assignment stays in `docs/assignment/` locally and is ignored by Git. Build output, local saves and IntelliJ machine settings are also ignored. No custom installer or distribution packaging is required by this project plan.

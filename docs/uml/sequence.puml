@@ -1,0 +1,69 @@
+@startuml
+title BytePets - Training and subsequent Undo
+actor Player
+participant "PetController\nPetListener" as UI
+participant PetSession as Session
+participant CommandManager as Manager
+participant PlayCommand as Command
+participant Pet
+participant "current: PetState" as State
+participant TrainingStrategy as Strategy
+participant MoodResolver as Resolver
+Player -> UI : select Training; Play
+UI -> Command ** : create(pet, strategy)
+UI -> Session : execute(command)
+Session -> Manager : execute(command)
+Manager -> Command : validate()
+Command -> Pet : validatePlay(strategy)
+Pet -> State : permits(strategy)
+State --> Pet : permission / reason
+Pet -> Strategy : energyCost()
+Strategy --> Pet : 20
+Pet --> Command : validation result
+Command --> Manager : validation result
+alt rejected by mood or energy
+  Manager --> Session : failure(reason)
+  Session --> UI : failure(reason)
+  UI --> Player : show reason
+  note over Manager, Pet
+    No mutation, new memento or notification.
+    Existing undo remains available.
+  end note
+else accepted
+  Manager -> Pet : createMemento()
+  Pet --> Manager : immutable candidate prior state
+  Manager -> Command : execute()
+  Command -> Pet : play(strategy)
+  Pet -> Strategy : effects()
+  Strategy --> Pet : Training deltas
+  Pet -> Pet : apply effects + type bonus once; clamp
+  Pet -> Resolver : resolve(pet)
+  Resolver --> Pet : next PetState
+  Pet -> Pet : store successful message
+  Pet --> Command : success(message)
+  Command --> Manager : success(message)
+  Manager -> Manager : install candidate as undo
+  Manager --> Session : success(message)
+  Session -> UI : onChanged(readOnlyView) [once]
+  UI -> UI : redraw stats/mood/appearance/message
+  Session --> UI : success(message)
+end
+opt Player requests Undo (prior slot may survive rejection)
+  Player -> UI : Undo
+  UI -> Session : undo()
+  Session -> Manager : undo()
+  alt prior snapshot exists
+    Manager -> Pet : restore(memento)
+    Pet -> Resolver : resolve(restored pet)
+    Resolver --> Pet : restored PetState
+    Pet --> Manager : restored complete state
+    Manager -> Manager : clear undo
+    Manager --> Session : success
+    Session -> UI : onChanged(readOnlyView) [once]
+    UI -> UI : rebuild appearance and redraw prior message
+  else no snapshot
+    Manager --> Session : unavailable
+    Session --> UI : unavailable reason
+  end
+end
+@enduml

@@ -160,3 +160,24 @@ Preserve the actual development history and existing prompt logs. Do not modify 
 ```
 
 **Significant outcomes:** Updated the four requested documents to require reference to the developer's supplied and approved requirements, use cases, architecture, UML and acceptance criteria before remaining implementation. Added the design checkpoint before Step 5 and each remaining feature, retained Steps 1–4 as completed history, and required diagram maintenance during implementation and after refactoring. Existing approvals can cover multiple steps without repeated requests. This was a documentation-only change; application code and earlier prompt entries were preserved, and completed implementation/tests were not repeated.
+
+## P-008 — Finalize the project design specifications
+
+**Purpose:** Review the added design specifications, finalize the design checkpoint and simplify application documentation without starting Step 5.
+
+**Actual prompt:**
+
+```text
+I added supplied design specifications, requirements, use cases, acceptance criteria, architecture, and UML diagrams to the project.
+
+- Refer to these artifacts simply as the project's design specifications.
+- Keep the documentation professional, concise, and focused on the application rather than the AI approval process.
+- Use these specifications to guide the remaining implementation.
+- Preserve the actual development history and existing AI prompt logs.
+- Do not change gameplay rules, architecture, design patterns, or project scope.
+- Do not regenerate the diagrams or modify application code.
+
+Finalize the design checkpoint, but do not begin Step 5 yet.
+```
+
+**Significant outcomes:** Reviewed the requirements, use cases, acceptance criteria, architecture and five UML sources; finalized the design checkpoint and linked them as the project's design specifications. Simplified active workflow wording in the plan, AGENTS.md and related documentation while preserving the Steps 1–4 history. Checked local specification links and existing diagram structure without regeneration. Application/test files, diagram files and all earlier prompt entries were preserved. No application tests were rerun and Step 5 did not begin.

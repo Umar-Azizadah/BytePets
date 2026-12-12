@@ -1,0 +1,161 @@
+@startuml
+title BytePets - class design
+left to right direction
+skinparam classAttributeIconSize 0
+hide empty members
+package "bytepets.ui" {
+  class PetController
+}
+package "bytepets.application" {
+  class PetSession {
+    adopt(type, nickname)
+    execute(command)
+    undo()
+    save()
+    load()
+    addListener(listener)
+    removeListener(listener)
+  }
+  class CommandManager {
+    execute(command)
+    undo()
+  }
+}
+package "bytepets.application.command - Command" {
+  interface PetCommand {
+    validate(): ActionResult
+    execute(): ActionResult
+  }
+  class FeedCommand
+  class PlayCommand
+  class SleepCommand
+  class EquipAccessoryCommand
+}
+package "bytepets.domain" {
+  class Pet <<existing; extend>> {
+    -type: PetType
+    -nickname: String
+    -hunger, happiness, energy, coins: int
+    -lastActionMessage: String
+    -accessories: Set<AccessoryType>
+    feed(): ActionResult
+    sleep(): ActionResult
+    play(strategy): ActionResult
+    equip(accessory, selected): ActionResult
+    createMemento(): PetMemento
+    restore(memento)
+  }
+  enum PetType <<existing>> {
+    OSHAWOTT
+    KIRBY
+  }
+  enum AccessoryType {
+    HAT
+    BOW
+  }
+  class ActionResult <<existing record>>
+  class PetMemento <<immutable>>
+}
+package "bytepets.domain.factory - Factory Method" {
+  abstract class PetCreator <<existing>> {
+    adopt(nickname): Pet
+    {abstract} #createPet(nickname): Pet
+  }
+  class OshawottCreator <<existing>>
+  class KirbyCreator <<existing>>
+}
+package "bytepets.domain.state - State" {
+  interface PetState {
+    permits(strategy): boolean
+    responseTone()
+  }
+  class HappyState
+  class HungryState
+  class TiredState
+  class MoodResolver {
+    resolve(pet): PetState
+  }
+}
+package "bytepets.domain.play - Strategy" {
+  interface PlayStrategy {
+    energyCost(): int
+    effects()
+  }
+  class TrainingStrategy
+  class GentlePlayStrategy
+}
+package "bytepets.domain.observer - Observer" {
+  interface PetListener {
+    onChanged(readOnlyView)
+  }
+}
+package "bytepets.domain.appearance - Decorator" {
+  interface PetAppearance {
+    description()
+    layers()
+  }
+  class BaseAppearance
+  abstract class AccessoryDecorator
+  class HatDecorator
+  class BowDecorator
+}
+package "bytepets.persistence" {
+  class PetSaveRepository {
+    save(pet)
+    load(): Pet
+  }
+}
+PetController ..|> PetListener
+PetController --> PetSession
+PetController ..> PetAppearance : renders plain layers
+PetSession "1" *-- "0..1" Pet : active
+PetSession *-- CommandManager
+PetSession o-- "0..*" PetListener : subscribers
+PetSession --> PetSaveRepository
+PetSession ..> PetCreator : adopts
+PetSession ..> PetCommand : submits
+CommandManager --> PetCommand : validates / executes
+CommandManager o-- "0..1" PetMemento : caretaker (Memento)
+PetCommand <|.. FeedCommand
+PetCommand <|.. PlayCommand
+PetCommand <|.. SleepCommand
+PetCommand <|.. EquipAccessoryCommand
+PetCommand --> Pet : target
+PlayCommand --> PlayStrategy : selected
+Pet ..> ActionResult
+Pet ..> PetMemento : creates / restores
+Pet --> PetType
+Pet --> AccessoryType
+Pet --> PetState : current
+Pet ..> MoodResolver
+Pet ..> PlayStrategy : applies effects
+PetCreator <|-- OshawottCreator
+PetCreator <|-- KirbyCreator
+PetCreator ..> Pet : creates
+PetState <|.. HappyState
+PetState <|.. HungryState
+PetState <|.. TiredState
+PetState ..> PlayStrategy : permission
+MoodResolver ..> PetState : selects
+PlayStrategy <|.. TrainingStrategy
+PlayStrategy <|.. GentlePlayStrategy
+PetAppearance <|.. BaseAppearance
+PetAppearance <|.. AccessoryDecorator
+AccessoryDecorator *-- "1" PetAppearance : wraps
+AccessoryDecorator <|-- HatDecorator
+AccessoryDecorator <|-- BowDecorator
+PetSession ..> BaseAppearance : rebuild from IDs
+PetSession ..> HatDecorator
+PetSession ..> BowDecorator
+PetSaveRepository ..> Pet : validated values
+note bottom of PetMemento
+Full prior model, including identity,
+accessory copy and successful message.
+Mood and appearance are derived.
+end note
+legend bottom
+Existing labels reflect Steps 1-4 only; all other types are prospective.
+Operations show responsibilities, not frozen Java signatures.
+Composition root and incidental views omitted for readability.
+endlegend
+@enduml

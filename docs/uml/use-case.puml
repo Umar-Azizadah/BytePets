@@ -1,0 +1,27 @@
+@startuml
+title BytePets - use cases
+left to right direction
+actor "Local player" as Player
+rectangle "BytePets - one local application" {
+  usecase "UC-01\nAdopt / replace pet" as Adopt
+  usecase "UC-02\nFeed" as Feed
+  usecase "UC-03\nPlay (Training / Gentle)" as Play
+  usecase "UC-04\nRest" as Rest
+  usecase "UC-05\nCustomize Hat / Bow" as Customize
+  usecase "UC-06\nUndo latest mutation" as Undo
+  usecase "UC-07\nSave" as Save
+  usecase "UC-08\nLoad" as Load
+}
+Player --> Adopt
+Player --> Feed
+Player --> Play
+Player --> Rest
+Player --> Customize
+Player --> Undo
+Player --> Save
+Player --> Load
+legend bottom
+Replacement requires confirmation; cancel preserves pet and undo.
+Load is available without a pet; validate before replacement.
+endlegend
+@enduml

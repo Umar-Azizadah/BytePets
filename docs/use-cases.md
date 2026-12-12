@@ -1,19 +1,77 @@
-# Use-case baseline
+# BytePets use cases
 
-Actor: local player. The [approved plan, Section 3](PART1_PLAN.md#3-requirements-and-use-cases) contains the concise UC-01–UC-08 main/alternative flows and links them to the feature requirements. Maintain that table as the baseline; expand only where real implementation decisions require clarification.
+Actor: local player. [Project design specifications](architecture.md#project-design-specifications); [Use Case UML](uml/use-case.puml); exact rules in [plan Section 2](PART1_PLAN.md#2-product-scope-and-proposed-behavior).
 
-For remaining implementation, the developer will provide and approve the use-case specifications and acceptance criteria. Before coding a feature, Codex must read its approved main/alternative flows and related UML, requirements and architecture, then derive relevant tests from the expected outcomes. Record links to the supplied artifacts and their approved revisions here when available; do not duplicate their full content. Missing or conflicting behavior must be resolved before dependent coding. See the [design checkpoint](PART1_PLAN.md#10-development-roadmap-and-approval-gates).
+Shared contract: successful domain mutation captures a prior snapshot, commits effects, derives mood/appearance and publishes once. Failure/no-op preserves model/history and returns feedback separately from the stored successful message. See [action/history contract](architecture.md#action-and-history-contract).
 
-This workflow starts after Step 4. The table below records already implemented domain behavior; it does not imply those earlier operations were implemented from UML supplied in advance.
+## UC-01 Adopt or replace
 
-Step 4 provides these domain operations; the UI and application/session flows are still pending:
+- **Goal/trigger:** start without a pet or choose New Pet, then submit type/nickname.
+- **Preconditions:** application open; no active pet required.
+- **Main:** show defaults/bonus; select character/name; validate; confirm if replacing; selected PetCreator adopts; install pet, clear undo, publish once and show pet screen.
+- **Alternatives:** invalid name keeps adoption open with validation; cancel replacement returns to unchanged pet. Validate/construct candidate before replacing current model.
+- **Postconditions:** specified defaults/welcome; disk save unchanged. Cancel/invalid input preserves pet/undo.
+- **Trace/status:** FR-01/09; AC-01/09. Domain creation exists; UI/session/replacement planned.
 
-| Use case | Actual domain behavior |
-| --- | --- |
-| UC-01 Adopt | Call a concrete creator through `PetCreator.adopt(nickname)`; create a fresh pet with character defaults and a welcome message. Null, blank or overlong nicknames throw `IllegalArgumentException`; valid names are trimmed |
-| UC-02 Feed | `Pet.feed()` checks the cost, applies the approved character effect and clamping, records the successful message and returns `ActionResult(true, message)`. Insufficient coins return a failure result without changing the pet |
-| UC-04 Rest | `Pet.sleep()` is free regardless of hunger/coins, restores energy and raises hunger with clamping. At full energy it returns a failure result without changing the pet |
+## UC-02 Feed
 
-Undo snapshots and notifications will wrap these operations in Step 6. Replacement/cancellation, display and the remaining use cases are not implemented yet. Full action values and alternatives stay in the plan instead of being duplicated here.
+- **Goal/trigger:** press Feed to reduce hunger.
+- **Preconditions:** active pet.
+- **Main:** validate at least 5 coins; FeedCommand follows shared contract; Pet applies character effect/clamping; display result.
+- **Alternatives:** insufficient coins reports reason unchanged; hunger 0 still permits feeding at full cost.
+- **Postconditions:** specified effects, Kirby bonus once, undo available; rejection preserves prior state/history.
+- **Trace/status:** FR-02/03/08; AC-03/07. Pet.feed exists; command/session/UI planned.
 
-Design UML: the developer supplies and approves the relevant Use Case, Class, Activity and Sequence diagrams, plus the monolithic architecture view, before remaining features are implemented. Keep those diagrams synchronized as implementation evolves and after refactoring. Substantive changes to flows or acceptance criteria require developer approval before dependent implementation; keep actual implementation and test results distinct from the specification.
+## UC-03 Play
+
+- **Goal/trigger:** select Training or Gentle Play and press Play.
+- **Preconditions:** active pet; supported activity selected.
+- **Main:** PlayCommand receives selected Strategy; current State checks permission, then energy cost is checked; shared contract applies effects and Oshawott Training bonus once; display result.
+- **Alternatives:** Tired blocks both; Hungry blocks Training only; insufficient energy rejects unchanged. Hunger/happiness 100 alone never blocks Gentle Play.
+- **Postconditions:** specified effects, mood/feedback and undo updated, or unchanged model/history on rejection.
+- **Trace/status:** FR-02–04/08; AC-03–05/07. Planned.
+
+## UC-04 Rest
+
+- **Goal/trigger:** press Sleep to restore energy immediately.
+- **Preconditions:** active pet.
+- **Main:** validate energy below 100; SleepCommand follows shared contract; free at any hunger/coins; display result.
+- **Alternatives:** full energy reports no change and retains undo; no timed sleeping state.
+- **Postconditions:** specified effects and undo available, or unchanged model/history.
+- **Trace/status:** FR-02/03/08; AC-03/05/07. Pet.sleep exists; command/session/UI planned.
+
+## UC-05 Customize
+
+- **Goal/trigger:** toggle Hat or Bow.
+- **Preconditions:** active pet.
+- **Main:** validate selection changes; EquipAccessoryCommand snapshots and updates IDs; rebuild selected Base → Hat → Bow wrappers; notify/display description and layers.
+- **Alternatives:** unchanged selection is a no-op; no event/history replacement.
+- **Postconditions:** selected appearance, stats/coins unchanged; actual change undoable.
+- **Trace/status:** FR-02/05/08; AC-06/07. Planned.
+
+## UC-06 Undo
+
+- **Goal/trigger:** press Undo to restore latest successful domain mutation.
+- **Preconditions:** active pet and saved prior snapshot.
+- **Main:** manager asks Pet to restore memento including previous message/accessories; derive mood/appearance; consume history; publish once/redraw.
+- **Alternatives:** empty history reports unavailable unchanged; no redo or undo of adoption/load/save.
+- **Postconditions:** exact prior model view; Undo unavailable.
+- **Trace/status:** FR-02/06/08; AC-07. Planned.
+
+## UC-07 Save
+
+- **Goal/trigger:** press Save to persist current pet.
+- **Preconditions:** active pet.
+- **Main:** repository maps valid values to version-1 Properties; write/close sibling temporary file; replace slot; show success.
+- **Alternatives:** write/replacement failure reports error, preserves current pet/undo and old usable save; no pet reports unavailable.
+- **Postconditions:** current model saved; no model mutation, history entry or change event.
+- **Trace/status:** FR-07/08; AC-08. Planned.
+
+## UC-08 Load
+
+- **Goal/trigger:** press Load, including from adoption screen.
+- **Preconditions:** application open; no active pet required.
+- **Main:** read complete Properties; validate version/required fields/enums/bounds; construct candidate; replace model only after validation; derive mood/appearance; clear undo; publish once and show pet screen.
+- **Alternatives:** missing/corrupt/unsupported/invalid save reports reason; current pet/undo unchanged, or adoption screen remains if no pet.
+- **Postconditions:** saved fields restored; no serialized mood/decorators/history.
+- **Trace/status:** FR-02/07/08; AC-08. Planned.

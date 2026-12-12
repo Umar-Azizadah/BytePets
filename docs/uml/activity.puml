@@ -1,0 +1,35 @@
+@startuml
+title BytePets - domain action / recovery loop
+start
+:Active pet displayed;
+repeat
+  :Choose Feed, Play, Sleep
+or accessory change;
+  :Session submits command;
+  :Validate without mutation
+(State + energy for Play);
+  if (Valid and changes model?) then (yes)
+    :Capture candidate prior PetMemento;
+    :Execute domain action;
+    :Apply character bonus once if applicable;
+    :Clamp meters and resolve mood;
+    :Install candidate as one-level undo;
+    :Publish exactly one completed update;
+    :Render model, rebuilt appearance
+and successful feedback;
+  else (no)
+    :Return rejection / no-op reason;
+    :Keep model, stored successful message
+and existing undo unchanged;
+    :Display reason without model-change event;
+  endif
+  :Player may recover using free Sleep,
+Gentle Play to earn coins, then Feed;
+repeat while (Choose another action?) is (yes) not (no)
+stop
+note right
+Save/Load/adoption/Undo have separate session flows.
+Recovery never requires Undo, Load or replacement.
+Full rules: PART1_PLAN.md Section 2.
+end note
+@enduml
