@@ -11,7 +11,24 @@ package "bytepets.ui" {
   }
   class AdoptionView
   class PetView {
+    activity: ComboBox<PlayActivity>
     render(view)
+  }
+  enum PlayActivity <<package-private UI>> {
+    TRAINING
+    GENTLE_PLAY
+    label(): String
+    strategy(): PlayStrategy
+    clip(): SpriteFrames.Clip
+  }
+  enum "SpriteFrames.Clip" as SpriteClip {
+    IDLE
+    FEED
+    GENTLE
+    TRAINING
+    HUNGRY
+    TIRED
+    SLEEP
   }
   class PetSprite {
     show(type, mood, layers)
@@ -171,6 +188,10 @@ PetController *-- AdoptionView : selection / confirmation input
 PetController *-- PetView : completed view rendering
 AdoptionView *-- PetSprite : two idle previews
 PetView *-- PetSprite : animated base / accessory layers
+PetView --> PlayActivity : typed selection / label cells
+PetController ..> PlayActivity : selected strategy + clip
+PlayActivity --> PlayStrategy : existing polymorphic activity
+PlayActivity --> SpriteClip : successful-action animation
 PetSprite ..> SpriteFrames : viewport coordinates
 PetSprite ..> AppearanceLayer : visible layers from decorators
 PetController --> PetSession

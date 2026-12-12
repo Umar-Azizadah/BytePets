@@ -1,6 +1,6 @@
 # BytePets — Part 1 plan
 
-Status: Steps 1–9 functional verification and the design checkpoint are complete. Integrated tests, clean-checkout build and standalone/restart checks pass; local tag `part1-initial` preserves the working application before refactoring. Publishing the tag remains pending explicit approval for the GitHub transfer. Step 10 requires developer-selected refactoring and has not begun.
+Status: Steps 1–10 and the design checkpoint are complete. The two approved UI refactorings passed all 203 tests and a focused rendering check; local tag `part1-initial` remains unchanged. Publishing it remains pending the earlier GitHub-transfer approval. Step 11 final verification/tagging has not begun.
 
 ## 1. Assignment requirements and their evidence
 
@@ -258,7 +258,7 @@ Each refactoring entry: original issue → before commit/file → after commit/f
 
 ## 10. Development roadmap and design checkpoint
 
-Progress as of December 11, 2026: Steps 1–9 complete. Step 9 passed 203 cases in a clean local checkout and verified standalone offline Maven launch, native keyboard/core flows, exact recovery and real restart/load. A clipped replacement warning was corrected before the initial tag; this is a UI bug fix, not post-baseline refactoring. Activity/architecture UML was reconciled with visual-only playback and actual assets. `part1-initial` preserves the verified application and documentation; no Step 10 work has begun. Actual commands, source commit and scenario results remain in `testing.md`. Asset attribution confirmation and final submission checks remain outstanding.
+Progress as of December 11, 2026: Steps 1–10 complete. Step 9 preserved the verified initial application at `part1-initial` (05f3a10). Step 10 implements the developer's controller extraction and typed PlayActivity mapping in focused commits 4aae9c7 and ed50a13. Combined clean/test passed 203 cases; the activity dropdown was visually checked. Class UML and architecture prose reflect the UI mapping; other diagram flows remain unchanged. Actual before/after evidence and commands are in `refactoring.md` and `testing.md`. Step 11, final tagging and final submission checks remain pending; initial-tag publication and asset attribution confirmation are still outstanding.
 
 **Design checkpoint — complete:** reviewed [requirements](requirements.md), [use cases](use-cases.md), [acceptance criteria](acceptance-criteria.md), [architecture](architecture.md) and all five [UML views](architecture.md#project-design-specifications). These are the project's design specifications for remaining implementation. Reference the relevant artifacts before each feature and maintain their consistency with the code. This checkpoint followed Steps 1–4 and introduced no application changes itself; Step 5 was subsequently implemented from those specifications.
 

@@ -255,3 +255,27 @@ Proceed with Step 9 of PART1_PLAN.md. Follow AGENTS.md, run integrated acceptanc
 **Significant outcomes:** Verified a fresh local checkout with offline Maven clean/test (203 cases, no failures/errors/skips) and standalone GUI launches. Checked both characters, exact bonuses, native keyboard input, accessories/Undo, failed-load preservation, Kirby's full zero-resource recovery and real process-restart/load. Fixed a clipped replacement warning in commit 9e97477 and added regression assertions; repeated the clean build and inspected the fixed dialog. Reconciled affected pattern explanations and Activity/architecture diagrams. Preserved the verified initial application with `part1-initial`; no post-baseline refactoring or Step 10 work. Asset attribution details remain unconfirmed.
 
 **Publication status:** Created the local annotated `part1-initial` tag at `05f3a10f53e4447f0f33b71559c343dd47e3ddc3`. Automatic approval review rejected publication to `https://github.com/Umar-Azizadah/BytePets`, requiring explicit approval for this exact repository transfer even after a read-only ownership check. No tag or branch was pushed; tag publication remains pending user approval. The subsequent documentation-only commit records this status without moving the baseline tag.
+
+## P-014 — Implement the approved refactoring
+
+**Purpose:** Complete Step 10's controller extraction and typed activity selection while preserving the initial baseline and observable behavior.
+
+**Actual prompt:**
+
+```text
+Proceed with Step 10 of PART1_PLAN.md.
+
+I have created a refactoring plan in docs/refactoring.md.
+
+Implement the approved refactoring changes. Preserve existing functionality, gameplay rules, architecture, and all seven design patterns.
+
+Ensure the initial working version is preserved before modifying application code. Rerun affected tests and update relevant UML diagrams and architecture documentation where necessary.
+
+Update refactoring.md with the actual before-and-after implementation details, affected classes, maintainability benefits, and verified test results.
+
+Maintain the prompt log. Do not introduce unrelated changes or expand the project scope.
+
+Stop after completing Step 10.
+```
+
+**Significant outcomes:** Confirmed the unchanged local `part1-initial` tag at 05f3a10 preserves the pre-refactoring application. Extracted showPetView/bindPetActions/confirmReplacement in commit 4aae9c7; added package-private PlayActivity and typed/label-rendered selection in ed50a13. Strengthened the existing UI scenarios for exact activity effects/clips/defaults and one action/event after Back. The first clean attempt stopped on read-only objects in the generated Step 9 checkout; after removing that disposable checkout, clean/test passed all 203 cases with no failures/errors/skips. Focused Maven launch confirmed the dropdown labels/default/selection and normal shutdown. Updated actual before/after evidence, architecture prose and only Class UML/source preview. Gameplay/backend, seven patterns, dependencies and initial tag are preserved. No push, final tag or Step 11 work; initial-tag publication remains pending the earlier approval.

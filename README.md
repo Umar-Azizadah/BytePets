@@ -2,7 +2,7 @@
 
 CS3560 final project, Part 1: a single-process JavaFX virtual pet application. Repository: [Umar-Azizadah/BytePets](https://github.com/Umar-Azizadah/BytePets).
 
-**Current stage:** roadmap Steps 1–9 complete. The JavaFX application passed 203 tests in a clean local checkout plus standalone keyboard, recovery and restart/load checks. `part1-initial` preserves the working version before developer-selected refactoring. See [verification evidence](docs/testing.md#step-9-integrated-verification--december-11-2026).
+**Current stage:** roadmap Steps 1–10 complete. The approved controller/activity-selection refactorings passed all 203 tests and a focused UI check. `part1-initial` still preserves the pre-refactoring version; Step 11 final verification/tagging remains pending. See [refactoring evidence](docs/refactoring.md#step-10-implementation-evidence--december-11-2026) and [test results](docs/testing.md).
 
 ## Windows quick start
 

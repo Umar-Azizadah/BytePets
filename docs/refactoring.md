@@ -1,14 +1,14 @@
 # Refactoring evidence baseline
 
-Refactoring will be developer-directed following the completion of the initial AI-generated application. The developer will evaluate the original implementation, select meaningful improvements, and document the reasoning behind each change. AI assistance may be used to implement and verify approved refactoring changes.
+The developer supplied the two refactorings below after completion of the initial application and approved implementation in Step 10. The original proposals remain as the design rationale; actual implementation evidence follows them.
 
-No post-baseline refactoring has occurred. `part1-initial` preserves the complete application after Step 9 verification: all 203 tests, standalone build/run and restart/load passed. Source commit `9e97477` includes the replacement-warning layout bug fix found during acceptance; this is a correction before the baseline, not evidence of later refactoring. [testing.md](testing.md) records the checks.
+`part1-initial` remains unchanged at **05f3a10f53e4447f0f33b71559c343dd47e3ddc3**, an ancestor of both refactoring commits. Before application edits, its source/build inputs matched the current application. It preserves the Step 9 working version and 203 passing tests. The earlier warning-layout correction in `9e97477` is a pre-baseline bug fix, not post-baseline refactoring. Tag publication remains pending the earlier approval; Step 10 made no push or tag change.
 
 Preserve the first complete working application and its tests as part1-initial. Then inspect the actual generated code, make focused, justified refactoring commits and record before/after code references, the design benefit and relevant regression checks. Tag verified final work part1-final. Keep both tags and intervening history; do not manufacture poor initial code or describe feature development as refactoring.
 
 The seven patterns and the intended commit sequence remain in [plan Sections 5 and 9](PART1_PLAN.md#9-github-and-refactoring-evidence). Pattern mappings and UML must follow the final code.
 
-## Step 10 proposed refactoring plan
+## Step 10 approved refactoring plan
 
 ### 1. Extract controller setup and confirmation responsibilities into named methods
 
@@ -43,3 +43,17 @@ The seven patterns and the intended commit sequence remain in [plan Sections 5 a
 Both proposals preserve the seven patterns, exact gameplay rules and bonuses, recovery path, one-level undo, save format and monolithic architecture. The domain's repeated validation before execution is intentional protection for direct domain callers, not duplication to remove. The focused character checks and concrete repository already follow the approved design; additional bonus hierarchies or repository interfaces are not justified here.
 
 Planned verification after implementation: run the documented `.\mvnw.cmd clean test` once for the selected changes, including the existing unit and JavaFX acceptance suites. Use `.\mvnw.cmd javafx:run` for a focused visual check if dialog or combo rendering changes. Record only commands and checks actually performed in [testing.md](testing.md); the baseline results above are historical evidence, not results from this review.
+
+## Step 10 implementation evidence — December 11, 2026
+
+**R1 — Extract Method, commit `4aae9c7`.** Before: `part1-initial` PetController.onChanged contained view creation, every handler and rendering; adopt contained the full dialog. After: [PetController](../src/main/java/bytepets/ui/PetController.java) delegates first display to showPetView (dispose → create → bind → replace root), handlers to bindPetActions, and the unchanged Alert to confirmReplacement. onChanged now only ensures the view exists and renders it; adopt checks selection/confirmation, calls the session and displays failure feedback. Touched multi-statement lines were expanded. This separates one-time setup from repeated notifications and makes each responsibility easier to locate without adding another layer. Public APIs, subscription/disposal, operation order and feedback/animation behavior are unchanged.
+
+**R2 — Typed selection, commit `ed50a13`.** Before: PetView used ComboBox<String>; the controller compared the label to `"Training"` and repeated a boolean choice for Strategy and clip. After: [PlayActivity](../src/main/java/bytepets/ui/PlayActivity.java) is a package-private, two-value enum holding the existing stateless Strategy and visual clip, with label() delegated to strategy.name(). [PetView](../src/main/java/bytepets/ui/PetView.java) uses ComboBox<PlayActivity>, a shared cell renderer for popup/button labels, and the same Gentle Play default. PetController.bindPetActions obtains the selected value and calls `action(() -> session.play(selected.strategy()), selected.clip())`. Display text no longer controls dispatch; type checking protects selection, and the label/Strategy/clip mapping has one location. No gameplay rules or extra Strategy were introduced.
+
+**Regression evidence.** The existing [PetUiAcceptanceTest](../src/test/java/bytepets/ui/PetUiAcceptanceTest.java) now selects typed values and verifies both visible labels, the Gentle Play default/non-editable choices, exact Training effects (including Oshawott's +7 coins), exact Gentle effects and the matching successful-action clips for both characters. After New Pet → Back, one Play applies exactly one set of effects and emits one notification. Existing cancellation/warning-layout, failed-operation/history, loaded-mood, animation completion, Observer, save/load and domain recovery cases remain passing. Test changes verify observable behavior, not private method structure.
+
+**Verified result.** On `ed50a13`, terminal `.\mvnw.cmd -o -B clean test` passed **203 cases, 0 failures/errors/skips; BUILD SUCCESS**, jointly verifying both refactorings. The first attempt stopped in Maven clean before compilation/tests because read-only Git objects remained in the generated Step 9 checkout; that disposable checkout was removed and the clean command rerun successfully. Focused `.\mvnw.cmd -o -B javafx:run` inspection confirmed Gentle Play initially, both readable dropdown labels and selected Training; normal close returned BUILD SUCCESS/exit 0. No save was written. See [testing.md](testing.md) for logs and verification limits.
+
+**Design impact.** Only the Class source/SVG changed, adding PlayActivity and its selection/Strategy/clip relationships. Architecture prose documents the private methods and UI mapping; the monolithic boundary and other UML flows are unchanged. Domain, application, persistence, sprites, CSS, dependencies, save format and all seven pattern participants are unchanged. Step 11/final tagging has not begun.
+
+Review the focused history with `git show 4aae9c7`, `git show ed50a13`, or `git diff part1-initial..ed50a13 -- src`. The extraction commit was preserved first; the combined final implementation was then tested once successfully, rather than claiming an independent test run for each intermediate commit.
