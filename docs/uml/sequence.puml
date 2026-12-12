@@ -10,8 +10,8 @@ participant "current: PetState" as State
 participant TrainingStrategy as Strategy
 participant MoodResolver as Resolver
 Player -> UI : select Training; Play
-UI -> Command ** : create(pet, strategy)
-UI -> Session : execute(command)
+UI -> Session : play(strategy)
+Session -> Command ** : create(activePet, strategy)
 Session -> Manager : execute(command)
 Manager -> Command : validate()
 Command -> Pet : validatePlay(strategy)
@@ -53,7 +53,8 @@ else accepted
   Command --> Manager : success(message)
   Manager -> Manager : install candidate as undo
   Manager --> Session : success(message)
-  Session -> UI : onChanged(readOnlyView) [once]
+  Session -> Session : build PetViewData (canUndo = true)
+  Session -> UI : onChanged(view) [once]
   UI -> UI : redraw stats/mood/appearance/message
   Session --> UI : success(message)
 end
@@ -68,16 +69,19 @@ opt Player requests Undo (prior slot may survive rejection)
     Pet --> Manager : restored complete state
     Manager -> Manager : clear undo
     Manager --> Session : success
-    Session -> UI : onChanged(readOnlyView) [once]
+    Session -> Session : build PetViewData (canUndo = false)
+    Session -> UI : onChanged(view) [once]
     UI -> UI : rebuild appearance and redraw prior message
+    Session --> UI : success(Last action undone)
   else no snapshot
     Manager --> Session : unavailable
     Session --> UI : unavailable reason
   end
 end
 legend bottom
-Step 5 implements Pet validation/play, States, Strategies and MoodResolver.
-Session/commands/history/notifications/UI are prospective; Undo is Step 6.
+Session constructs receiver-bound commands; UI needs no mutable Pet access.
+PetViewData contains detached values and Undo availability before notification.
+Gameplay UI/appearance remain target work; core command/undo flow is implemented.
 The State participant represents the current State role after resolution.
 endlegend
 @enduml

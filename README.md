@@ -2,7 +2,7 @@
 
 CS3560 final project, Part 1: a single-process JavaFX virtual pet application. Repository: [Umar-Azizadah/BytePets](https://github.com/Umar-Azizadah/BytePets).
 
-**Current stage:** roadmap Steps 1–5 complete. Domain adoption, feed/sleep, mood States and two play Strategies are implemented and unit-tested, including both character bonuses and recovery. The window still checks JavaFX setup only; UI integration comes in Step 8. Next is Step 6: Command, Memento and Observer.
+**Current stage:** roadmap Steps 1–6 complete. The application layer adds commands, one-level undo, confirmed replacement and read-only notifications to the tested pet rules. The window still checks JavaFX setup only; UI integration comes in Step 8. Next is Step 7: accessories/Decorator and local persistence.
 
 ## Windows quick start
 

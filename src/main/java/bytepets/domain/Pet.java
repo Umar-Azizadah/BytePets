@@ -39,9 +39,17 @@ public final class Pet {
                 : this.nickname + " the Kirby says poyo! Let's find a snack.";
     }
 
-    public ActionResult feed() {
+    public ActionResult validateFeed() {
         if (coins < FOOD_COST) {
             return new ActionResult(false, "Feeding costs 5 coins. Earn more through play.");
+        }
+        return new ActionResult(true, "Ready to feed.");
+    }
+
+    public ActionResult feed() {
+        ActionResult validation = validateFeed();
+        if (!validation.success()) {
+            return validation;
         }
 
         coins -= FOOD_COST;
@@ -52,10 +60,18 @@ public final class Pet {
                 : nickname + " cheers: poyo! That snack really hit the spot!");
     }
 
-    /** Rest is free at every hunger level, including when the player has no coins. */
-    public ActionResult sleep() {
+    public ActionResult validateSleep() {
         if (energy == MAX_STAT) {
             return new ActionResult(false, nickname + " already has full energy.");
+        }
+        return new ActionResult(true, "Ready to rest.");
+    }
+
+    /** Rest is free at every hunger level, including when the player has no coins. */
+    public ActionResult sleep() {
+        ActionResult validation = validateSleep();
+        if (!validation.success()) {
+            return validation;
         }
 
         energy = clampStat(energy + 30);
@@ -65,7 +81,7 @@ public final class Pet {
                 : nickname + " takes a cozy nap and dreams about snacks.");
     }
 
-    /** Read-only eligibility check for callers such as the future PlayCommand. */
+    /** Read-only eligibility check shared with PlayCommand. */
     public ActionResult validatePlay(PlayStrategy strategy) {
         Objects.requireNonNull(strategy, "Play activity is required");
         if (!state.permits(strategy)) {
@@ -99,6 +115,23 @@ public final class Pet {
         return completeAction(type == PetType.OSHAWOTT
                 ? nickname + " gives " + strategy.name() + " an enthusiastic effort!"
                 : nickname + " enjoys " + strategy.name() + ". Poyo!");
+    }
+
+    public PetMemento createMemento() {
+        return new PetMemento(this);
+    }
+
+    public void restore(PetMemento memento) {
+        Objects.requireNonNull(memento, "Snapshot is required");
+        if (!memento.belongsTo(this)) {
+            throw new IllegalArgumentException("Snapshot belongs to a different pet");
+        }
+        hunger = memento.hunger;
+        happiness = memento.happiness;
+        energy = memento.energy;
+        coins = memento.coins;
+        lastActionMessage = memento.lastActionMessage;
+        state = MoodResolver.resolve(this);
     }
 
     private int trainingBonus(PlayStrategy strategy) {

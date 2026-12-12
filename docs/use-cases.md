@@ -4,7 +4,7 @@ Actor: local player. [Project design specifications](architecture.md#project-des
 
 Shared contract: successful domain mutation captures a prior snapshot, commits effects, derives mood/appearance and publishes once. Failure/no-op preserves model/history and returns feedback separately from the stored successful message. See [action/history contract](architecture.md#action-and-history-contract).
 
-This is the target session-level contract. Step 5 implements domain action validation/effects, State/Strategy behavior and mood feedback; snapshots, notifications and UI integration remain later work.
+Step 6 implements this contract for feed/play/rest through PetSession, with one-level undo and read-only change notifications. The session creates commands internally so callers need no mutable Pet access. Accessory changes, persistence and the gameplay UI remain later work.
 
 ## UC-01 Adopt or replace
 
@@ -13,7 +13,7 @@ This is the target session-level contract. Step 5 implements domain action valid
 - **Main:** show defaults/bonus; select character/name; validate; confirm if replacing; selected PetCreator adopts; install pet, clear undo, publish once and show pet screen.
 - **Alternatives:** invalid name keeps adoption open with validation; cancel replacement returns to unchanged pet. Validate/construct candidate before replacing current model.
 - **Postconditions:** specified defaults/welcome; disk save unchanged. Cancel/invalid input preserves pet/undo.
-- **Trace/status:** FR-01/09; AC-01/09. Domain creation exists; UI/session/replacement planned.
+- **Trace/status:** FR-01/09; AC-01/09. Domain creation, session validation, confirmed replacement, history reset and notification exist. Selection/confirmation UI and disk-save checks remain planned.
 
 ## UC-02 Feed
 
@@ -22,7 +22,7 @@ This is the target session-level contract. Step 5 implements domain action valid
 - **Main:** validate at least 5 coins; FeedCommand follows shared contract; Pet applies character effect/clamping; display result.
 - **Alternatives:** insufficient coins reports reason unchanged; hunger 0 still permits feeding at full cost.
 - **Postconditions:** specified effects, Kirby bonus once, undo available; rejection preserves prior state/history.
-- **Trace/status:** FR-02/03/08; AC-03/07. Pet.feed and mood feedback exist; command/session/UI planned.
+- **Trace/status:** FR-02/03/08; AC-03/07. Domain/command/session/undo/notification path implemented and tested; UI planned.
 
 ## UC-03 Play
 
@@ -31,7 +31,7 @@ This is the target session-level contract. Step 5 implements domain action valid
 - **Main:** PlayCommand receives selected Strategy; current State checks permission, then energy cost is checked; shared contract applies effects and Oshawott Training bonus once; display result.
 - **Alternatives:** Tired blocks both; Hungry blocks Training only; insufficient energy rejects unchanged. Hunger/happiness 100 alone never blocks Gentle Play.
 - **Postconditions:** specified effects, mood/feedback and undo updated, or unchanged model/history on rejection.
-- **Trace/status:** FR-02–04/08; AC-03–05/07. Pet.validatePlay/play, State permissions, Strategy effects, character bonus and domain recovery are implemented and unit-tested in Step 5. Command/session/undo/UI remain planned.
+- **Trace/status:** FR-02–04/08; AC-03–05/07. Domain play and command/session/undo/notification path implemented. Application acceptance covers recovery for both characters and representative boundary fixtures. UI remains planned.
 
 ## UC-04 Rest
 
@@ -40,7 +40,7 @@ This is the target session-level contract. Step 5 implements domain action valid
 - **Main:** validate energy below 100; SleepCommand follows shared contract; free at any hunger/coins; display result.
 - **Alternatives:** full energy reports no change and retains undo; no timed sleeping state.
 - **Postconditions:** specified effects and undo available, or unchanged model/history.
-- **Trace/status:** FR-02/03/08; AC-03/05/07. Pet.sleep and mood feedback exist; command/session/UI planned.
+- **Trace/status:** FR-02/03/08; AC-03/05/07. Domain/command/session/undo/notification path implemented and tested; full-energy no-op preserves history. UI planned.
 
 ## UC-05 Customize
 
@@ -58,7 +58,7 @@ This is the target session-level contract. Step 5 implements domain action valid
 - **Main:** manager asks Pet to restore memento including previous message/accessories; derive mood/appearance; consume history; publish once/redraw.
 - **Alternatives:** empty history reports unavailable unchanged; no redo or undo of adoption/load/save.
 - **Postconditions:** exact prior model view; Undo unavailable.
-- **Trace/status:** FR-02/06/08; AC-07. Planned.
+- **Trace/status:** FR-02/06/08; AC-07. Core action history, prior-message restoration, derived mood, history consumption and notification implemented/tested. Accessory snapshot extension and UI planned.
 
 ## UC-07 Save
 

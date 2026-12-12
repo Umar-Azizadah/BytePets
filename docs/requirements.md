@@ -44,4 +44,4 @@ Two screens, two activities, three moods, two accessories, one save slot, one un
 
 At commit `41ddb1e7154a221424935cfacfde620ed15b36f2`, domain adoption/validation, feed/Kirby bonus, sleep and Factory Method existed before these design specifications.
 
-Step 5 adds State/Strategy play, mood resolution after successful actions, Oshawott's Training bonus and domain recovery tests (FR-03/04 and the domain portion of FR-08). The current domain implementation follows AC-03–05; session/GUI acceptance is still pending. JavaFX remains the setup screen. Session/commands/undo/notifications, decorators, persistence and gameplay UI remain prospective. Actual execution results are in [testing.md](testing.md).
+Step 5 added State/Strategy play and both character bonuses. Step 6 adds the session/commands/history/observer path for FR-02/03/04/06/08 and replacement confirmation for FR-09. Unit and application acceptance tests cover core action undo, recovery, read-only notifications and session replacement; UI checks and accessory/persistence requirements remain pending. JavaFX remains the setup screen. Actual execution results are in [testing.md](testing.md).

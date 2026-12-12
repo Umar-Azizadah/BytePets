@@ -4,7 +4,7 @@
 
 Baseline: [PART1_PLAN.md](PART1_PLAN.md), Sections 2–7 and 10, and the local professor assignment `docs/assignment/CS_2026_Final.docx`. Implementation snapshot before these specifications: commit `41ddb1e7154a221424935cfacfde620ed15b36f2`. The original assignment stays local and ignored by Git.
 
-The project's design specifications comprise the [requirements](requirements.md), [use cases](use-cases.md), [acceptance criteria](acceptance-criteria.md), architecture and UML views below. Reference them before implementing remaining features and use the acceptance criteria to verify behavior. The design checkpoint and Steps 1–5 are complete. Next is Step 6; architecture, patterns and scope remain as specified.
+The project's design specifications comprise the [requirements](requirements.md), [use cases](use-cases.md), [acceptance criteria](acceptance-criteria.md), architecture and UML views below. Reference them before implementing remaining features and use the acceptance criteria to verify behavior. The design checkpoint and Steps 1–6 are complete. Next is Step 7; architecture, patterns and scope remain as specified.
 
 | View | Individual PlantUML source | Preview |
 | --- | --- | --- |
@@ -16,7 +16,7 @@ The project's design specifications comprise the [requirements](requirements.md)
 
 ## Current versus intended design
 
-Steps 1–4 preceded these design specifications. Step 5 implemented the specified States and Strategies: Pet now holds its derived PetState, supports validatePlay/play and applies both character bonuses. Existing feed/sleep operations recompute mood and append its response tone after success. Identity and existing public operations are preserved. BytePetsApp still shows setup only. Diagrams label types implemented through Step 5; session/commands/history/notifications, accessories, persistence and gameplay UI remain target work. Execution results are in [testing.md](testing.md).
+Steps 1–4 preceded these design specifications. Step 5 implemented State/Strategy play. Step 6 adds PetSession, Feed/Play/Sleep commands, one-slot CommandManager history, PetMemento and PetListener/PetViewData. Existing gameplay rules and immutable identity are preserved. BytePetsApp still shows setup only; accessories, persistence and gameplay UI remain target work. Execution results are in [testing.md](testing.md).
 
 ## Boundaries and responsibilities
 
@@ -51,6 +51,16 @@ One history slot covers feed/play/sleep/accessory changes. PetMemento contains t
 PetSession emits exactly once after successful mutation, Undo, adoption or Load. Save/failure/no-op returns feedback without a model-change event. Failed-operation feedback can appear on screen without overwriting the stored successful message. Appearance rebuilds from current IDs on rendering to avoid stale wrappers after Undo/Load. Short synchronous callbacks stay on the JavaFX thread.
 
 Training flow: controller → session → command/manager → State permission and Strategy energy checks → memento → Pet applies Strategy effects plus Oshawott bonus once → mood resolution → install history → notification → render meters/mood/decorated layers/message. Rejection preserves history. [Sequence](uml/sequence.puml) includes Undo; [Activity](uml/activity.puml) shows recovery retry.
+
+Step 6 API details:
+
+- UI callers use `PetSession.feed/play/sleep`; the session constructs receiver-bound commands and runs them through `execute`. It exposes `Optional<PetViewData>`, not the mutable Pet. The general command entry point rejects commands targeting another or previously replaced pet.
+- Feed/Sleep commands share read-only `Pet.validateFeed/validateSleep`; PlayCommand uses validatePlay. Domain operations recheck their own preconditions. CommandManager retains the candidate memento only on successful execution; failures/no-ops keep the previous slot.
+- PetMemento stores immutable identity/stat/message values with no public data accessors. It is bound to its originating Pet; restore rejects a foreign snapshot, restores values/message and derives mood without replacing the saved message with Undo feedback. Accessory IDs and their defensive copy join this snapshot in Step 7.
+- `adopt(type, nickname)` starts a session; replacing an active pet requires `adopt(type, nickname, true)` after confirmation. Invalid input or declined replacement leaves the current pet/history untouched. Installation constructs a fresh manager, clearing undo.
+- Notifications carry a detached immutable PetViewData, including mood and `canUndo`, after history is finalized. Registration is idempotent; removal applies to future events. Dispatch copies the subscriber list; a callback exception is logged without invalidating the committed action or blocking other listeners. No registration/failure/no-op event is emitted.
+
+The Class diagram specifies the concrete view/command APIs; the Sequence diagram now shows session-owned command creation and finalized Undo availability before callbacks. Their previews were updated for these implementation details. Use Case, Activity and architecture diagram flows/boundaries did not change. No Save/Load or accessory stubs were added ahead of Step 7.
 
 ## Persistence contract
 

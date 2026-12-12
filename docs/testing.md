@@ -44,3 +44,20 @@ The recovery tests use real Pet operations: rest to full, five Gentle Plays, two
 Class, Activity, Sequence and architecture sources/previews were synchronized with Step 5; Use Case goals are unchanged. Rendered SVGs with standalone PlantUML 1.2026.10, then inspected local PNG previews; no application dependency was added. Renderer syntax/render checks passed. The integer-capacity guard rejects rewards that cannot fit the existing int coin balance before mutation; Feed can free capacity. This protects invariants without altering ordinary activity values.
 
 Three patterns are implemented: Factory Method, State and Strategy. Command/Memento/Observer, history and notifications remain Step 6. These results do not claim session/GUI acceptance or a complete initial application.
+
+## Step 6 unit and application acceptance verification — December 11, 2026
+
+Final `.\mvnw.cmd -o -B test` with JDK 25: **138 tests, 0 failures, 0 errors, 0 skipped; BUILD SUCCESS**. This includes the prior 99 cases, 24 new unit cases and 15 application acceptance cases. The initial 132-case run also passed; the final run followed expansion of session recovery fixtures. No IDE/JavaFX checks or completed implementation steps were repeated.
+
+| New suite | Cases | Specification evidence |
+| --- | ---: | --- |
+| `CommandManagerTest` | 17 | Every core command for both characters; read-only validation; exact Undo after clamping/bonuses; latest-success-only history; failure/no-op/late rejection preservation; receiver checks and mood restoration (AC-07) |
+| `PetMementoTest` | 3 | Snapshot stability across later changes/reuse, original message/mood restoration, foreign-originator/null rejection |
+| `PetSessionObserverTest` | 4 | One completed view per change; duplicate subscription/removal; retained views stay unchanged; removal during dispatch; callback failure does not invalidate a committed action (AC-02) |
+| `PetSessionAcceptanceTest` | 15 | Real session/commands/history/observer flows: character adoption, recovery from worst-case and representative fixtures, rejection/no-op Undo preservation, replacement confirmation/history reset, unavailable actions and stale-command rejection (AC-01/02/05/07/09 portions) |
+
+The observer-error test deliberately throws one callback exception, so one logged `WARNING: Pet listener failed` is expected; the action succeeds and the next listener still receives the completed view. Full local output is in ignored `target/step6-test.log`, and Surefire XML/text reports remain under `target/surefire-reports/`.
+
+Only Class and Sequence UML sources/previews changed: concrete command/view APIs, session-owned command construction, opaque snapshots and Undo availability before notifications. Both rendered successfully with the existing standalone PlantUML tool and their PNG previews were visually inspected. Other diagram sources/previews were left untouched.
+
+Six design patterns are now implemented. Accessory commands, defensive accessory copies/appearance restoration and Decorator are Step 7, alongside persistence. GUI acceptance, save/load acceptance and the complete initial-implementation tag remain pending. No runtime or test dependency was added.

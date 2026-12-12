@@ -1,6 +1,6 @@
 # BytePets — Part 1 plan
 
-Status: Steps 1–5 and the design checkpoint are complete. Domain adoption, feed/sleep, mood States, two play Strategies and both character bonuses are implemented with unit tests. The UI remains the setup screen. The project's design specifications guide the remaining implementation. Next: Step 6 (Command, Memento and Observer).
+Status: Steps 1–6 and the design checkpoint are complete. Core actions now run through commands, one-level history and read-only session notifications, with unit and application acceptance tests. The UI remains the setup screen. Next: Step 7 (accessories/Decorator and local persistence).
 
 ## 1. Assignment requirements and their evidence
 
@@ -258,7 +258,7 @@ Each refactoring entry: original issue → before commit/file → after commit/f
 
 ## 10. Development roadmap and design checkpoint
 
-Progress as of December 11, 2026: Steps 1–5 complete. Step 4's domain implementation passed 53 tests. Step 5 added the specified States, resolver, Training/Gentle Play Strategies, Oshawott's Training bonus, mood feedback and domain recovery. Its Maven run passed 99 tests with no failures/errors/skips; details and historical setup results remain in `testing.md`. UML sources/previews are synchronized. Next is Step 6: commands, one-level undo and notifications. Persistence, accessories, UI integration and session/GUI acceptance remain later work. No `part1-initial` tag yet; the complete application must exist first.
+Progress as of December 11, 2026: Steps 1–6 complete. Step 4 passed 53 cases and Step 5 passed 99. Step 6 adds Feed/Play/Sleep commands, originator-bound PetMemento, one-slot CommandManager and PetSession/Observer coordination. Its final Maven run passed 138 cases, including 15 application acceptance cases, with no failures/errors/skips; details and historical results remain in `testing.md`. Class/Sequence UML reflects the concrete APIs; other diagram flows/boundaries are unchanged. Step 7 extends commands/snapshots/views with accessories and adds Decorator/persistence. UI integration, persistence/accessory acceptance and GUI checks remain later work. No `part1-initial` tag yet; the complete application must exist first.
 
 **Design checkpoint — complete:** reviewed [requirements](requirements.md), [use cases](use-cases.md), [acceptance criteria](acceptance-criteria.md), [architecture](architecture.md) and all five [UML views](architecture.md#project-design-specifications). These are the project's design specifications for remaining implementation. Reference the relevant artifacts before each feature and maintain their consistency with the code. This checkpoint followed Steps 1–4 and introduced no application changes itself; Step 5 was subsequently implemented from those specifications.
 

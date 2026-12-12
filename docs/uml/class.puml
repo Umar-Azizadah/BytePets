@@ -8,21 +8,29 @@ package "bytepets.ui" {
 }
 package "bytepets.application" {
   class PetSession {
-    adopt(type, nickname)
+    adopt(type, nickname, confirmReplacement)
+    feed(): ActionResult
+    play(strategy): ActionResult
+    sleep(): ActionResult
     execute(command)
     undo()
+    getView(): Optional<PetViewData>
     save()
     load()
     addListener(listener)
     removeListener(listener)
   }
   class CommandManager {
+    -pet: Pet
+    -undoSnapshot: PetMemento
     execute(command)
     undo()
+    canUndo(): boolean
   }
 }
 package "bytepets.application.command - Command" {
   interface PetCommand {
+    target(): Pet
     validate(): ActionResult
     execute(): ActionResult
   }
@@ -41,6 +49,8 @@ package "bytepets.domain" {
     -accessories: Set<AccessoryType>
     feed(): ActionResult
     sleep(): ActionResult
+    validateFeed(): ActionResult
+    validateSleep(): ActionResult
     validatePlay(strategy): ActionResult
     play(strategy): ActionResult
     equip(accessory, selected): ActionResult
@@ -56,7 +66,12 @@ package "bytepets.domain" {
     BOW
   }
   class ActionResult <<existing record>>
-  class PetMemento <<immutable>>
+  class PetMemento <<immutable; opaque outside domain>> {
+    -originator: Pet
+    ~type: PetType
+    ~nickname, lastActionMessage: String
+    ~hunger, happiness, energy, coins: int
+  }
 }
 package "bytepets.domain.factory - Factory Method" {
   abstract class PetCreator <<existing>> {
@@ -95,7 +110,13 @@ package "bytepets.domain.play - Strategy" {
 }
 package "bytepets.domain.observer - Observer" {
   interface PetListener {
-    onChanged(readOnlyView)
+    onChanged(view: PetViewData)
+  }
+  class PetViewData <<immutable record>> {
+    type: PetType
+    nickname, mood, lastActionMessage: String
+    hunger, happiness, energy, coins: int
+    canUndo: boolean
   }
 }
 package "bytepets.domain.appearance - Decorator" {
@@ -122,7 +143,10 @@ PetSession *-- CommandManager
 PetSession o-- "0..*" PetListener : subscribers
 PetSession --> PetSaveRepository
 PetSession ..> PetCreator : adopts
-PetSession ..> PetCommand : submits
+PetSession ..> PetCommand : constructs / submits
+PetSession ..> PetViewData : publishes detached values
+PetListener ..> PetViewData
+CommandManager --> Pet : receiver
 CommandManager --> PetCommand : validates / executes
 CommandManager o-- "0..1" PetMemento : caretaker (Memento)
 PetCommand <|.. FeedCommand
@@ -160,13 +184,14 @@ PetSession ..> HatDecorator
 PetSession ..> BowDecorator
 PetSaveRepository ..> Pet : validated values
 note bottom of PetMemento
-Full prior model, including identity,
-accessory copy and successful message.
+Snapshot is bound to its originator; caretaker cannot inspect values.
+Identity/stats/message exist; accessory copy joins the model in Step 7.
 Mood and appearance are derived.
 end note
 legend bottom
-Existing labels reflect Steps 1-5; all other types are prospective.
-Pet accessory/memento operations remain planned; play/mood operations exist.
+Existing labels identify domain types present before the application layer.
+PetSession, commands, history and observer values now exist.
+Accessory operations/command, decorators, persistence and gameplay UI remain planned.
 Operations show responsibilities, not frozen Java signatures.
 Composition root and incidental views omitted for readability.
 endlegend

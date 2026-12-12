@@ -193,3 +193,15 @@ Proceed with Step 5: implement State and Strategy using the project's design spe
 ```
 
 **Significant outcomes:** Implemented Happy/Hungry/Tired State behavior, MoodResolver, Training/Gentle Play Strategies and immutable PlayEffects. Pet now validates and applies play effects/bonuses, recomputes mood after successful actions and preserves data/message/State on rejection. Added integer-overflow protection for coin rewards. The Maven test run passed 99 cases with no failures/errors/skips, including the specified recovery path for both types. Updated the affected documentation and rendered/inspected Class, Activity, Sequence and architecture previews; Use Case goals remain unchanged. No application dependency was added. Session, commands, undo, accessories, persistence and gameplay UI remain later steps; Step 6 is next.
+
+## P-010 — Implement Command, Memento and Observer
+
+**Purpose:** Complete Step 6 using the project design specifications, with commands, one-level undo, session notifications and relevant tests; change documentation/UML only where needed.
+
+**Actual prompt:**
+
+```text
+Proceed with Step 6: implement Command, Memento, and Observer using the project's design specifications. Follow AGENTS.md, add relevant tests, maintain the prompt log, and update documentation and UML only where needed.
+```
+
+**Significant outcomes:** Implemented Feed/Play/Sleep commands, immutable originator-bound PetMemento, one-slot CommandManager, PetSession adoption/replacement and read-only PetListener/PetViewData notifications. Failed/no-op actions retain prior history/message and emit no change event; Undo restores prior values/message and derives mood. The final Maven run passed 138 cases, including 15 real application acceptance cases, with no failures/errors/skips. Updated affected docs and only Class/Sequence UML sources/previews for concrete APIs and session-owned command construction; other diagrams stayed untouched. Accessory commands/snapshot extensions, Decorator and persistence remain Step 7; gameplay UI remains Step 8. No new dependency or initial-implementation tag was added.
