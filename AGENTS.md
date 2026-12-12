@@ -16,7 +16,7 @@
 - Read the project's design specifications before implementing features: `docs/requirements.md`, `docs/use-cases.md`, `docs/acceptance-criteria.md`, `docs/architecture.md` and `docs/uml/*.puml`. The architecture document links the sources and previews.
 - Implement and derive tests from those specifications. Link the relevant requirements, use cases and acceptance criteria in affected documentation rather than duplicating them.
 - Resolve missing or conflicting requirements before dependent implementation; do not change gameplay rules, architecture, patterns or scope without an explicit request.
-- Keep diagrams consistent with implementation as it evolves and after refactoring. The design checkpoint is complete; Step 5 has not begun. Do not regenerate diagrams as part of this checkpoint.
+- Keep diagrams consistent with implementation as it evolves and after refactoring. Distinguish implemented participants from target flows; the roadmap records current progress.
 - Preserve the actual history: Steps 1–4 preceded this checkpoint. Do not repeat them or rewrite existing prompt entries to imply a different development sequence.
 
 ## Development Efficiency
@@ -26,5 +26,7 @@
 - Do not perform redundant verification across multiple environments.
 - Update only documentation affected by the current task.
 - Keep implementation and verification proportional to the task.
+- Only update UML diagrams when necessary to reflect meaningful implementation details or approved design changes, not solely to indicate implementation progress.
+- Avoid unnecessary diagram regeneration and documentation changes.
 - Follow the explicitly requested roadmap step.
 - Avoid unnecessary exploration, tooling, and scope expansion.

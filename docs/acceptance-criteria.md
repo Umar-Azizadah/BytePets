@@ -19,3 +19,5 @@ Use JUnit 5 domain units for boundaries and real PetSession/commands/repository 
 | AC-11 | Clean checkout with documented JDK25: `.\mvnw.cmd clean test`, then `.\mvnw.cmd javafx:run` outside IDE; after caching dependencies exercise gameplay offline, restart/load. | Build/tests succeed; one local JavaFX process runs features without services; save survives restart. Record actual commit/date/results, not domain-only acceptance claims. | NFR-01/07; build/GUI |
 
 Additional unit/review evidence: constructor invariants; Strategy/State separation; real recursive decorator delegation; listener removal. Source review verifies NFR-02/04/08/09 and seven authentic patterns; test names alone are not pattern evidence. Asset, refactoring and submission gates remain in the approved plan.
+
+Step 5 supplies domain test evidence for AC-03–05, including the specified recovery path for both characters. This does not complete their session/GUI acceptance levels; those require the application layer and UI. See [testing.md](testing.md) for executed cases and results.

@@ -4,7 +4,7 @@
 
 Baseline: [PART1_PLAN.md](PART1_PLAN.md), Sections 2–7 and 10, and the local professor assignment `docs/assignment/CS_2026_Final.docx`. Implementation snapshot before these specifications: commit `41ddb1e7154a221424935cfacfde620ed15b36f2`. The original assignment stays local and ignored by Git.
 
-The project's design specifications comprise the [requirements](requirements.md), [use cases](use-cases.md), [acceptance criteria](acceptance-criteria.md), architecture and UML views below. Reference them before implementing remaining features and use the acceptance criteria to verify behavior. The design checkpoint is complete; Step 5 has not begun. Gameplay rules, architecture, patterns and scope remain unchanged.
+The project's design specifications comprise the [requirements](requirements.md), [use cases](use-cases.md), [acceptance criteria](acceptance-criteria.md), architecture and UML views below. Reference them before implementing remaining features and use the acceptance criteria to verify behavior. The design checkpoint and Steps 1–5 are complete. Next is Step 6; architecture, patterns and scope remain as specified.
 
 | View | Individual PlantUML source | Preview |
 | --- | --- | --- |
@@ -16,7 +16,7 @@ The project's design specifications comprise the [requirements](requirements.md)
 
 ## Current versus intended design
 
-Steps 1–4 preceded these design specifications. BytePetsApp currently shows setup only. Pet, PetType, ActionResult and Factory Method creators already implement adoption/validation, feed/Kirby bonus and sleep. Preserve the existing public operations and immutable identity. Diagrams label existing types and specify the target; other types specify remaining implementation. Earlier execution results stay in testing.md; this documentation task does not rerun application tests.
+Steps 1–4 preceded these design specifications. Step 5 implemented the specified States and Strategies: Pet now holds its derived PetState, supports validatePlay/play and applies both character bonuses. Existing feed/sleep operations recompute mood and append its response tone after success. Identity and existing public operations are preserved. BytePetsApp still shows setup only. Diagrams label types implemented through Step 5; session/commands/history/notifications, accessories, persistence and gameplay UI remain target work. Execution results are in [testing.md](testing.md).
 
 ## Boundaries and responsibilities
 
@@ -33,6 +33,14 @@ One non-modular Maven project runs one JavaFX JVM. BytePetsApp explicitly wires 
 | `domain.appearance` | PetAppearance, BaseAppearance, abstract AccessoryDecorator, HatDecorator/BowDecorator recursively compose descriptions/plain visual layers; JavaFX renders layers. |
 | `domain.observer` | Toolkit-independent PetListener. Session publishes a read-only/defensively copied view, not mutable Pet access; a small value representation suffices. |
 | `persistence` | PetSaveRepository validates Properties and stages file replacement; no UI or history control. |
+
+## Implemented mood and play flow
+
+`Pet.validatePlay(strategy)` is read-only: ask the current State for permission, check the Strategy's energy cost, then verify the coin reward fits integer storage. `Pet.play(strategy)` repeats validation, reads immutable PlayEffects values, applies deltas and Oshawott's Training bonus once, clamps meters and resolves the next State before recording feedback. Failed actions preserve stats, State and the last successful message. Kirby's feeding bonus remains in Pet.
+
+HappyState permits both activities, HungryState permits Gentle Play only, and TiredState blocks play. MoodResolver only selects the State using the specified precedence; the States own permissions and response tones. Strategies supply names, costs and effects without mutating Pet. PlayEffects is a small immutable value record, not another activity or pattern.
+
+The integer-capacity check uses long arithmetic to prevent coin wraparound. An unrepresentable reward returns failure before mutation; spending coins through Feed makes room again. Ordinary gameplay costs/rewards are unchanged. `ActionResult.success()` from validatePlay indicates eligibility, while success from an executed action denotes a committed change.
 
 ## Action and history contract
 

@@ -4,6 +4,8 @@ Actor: local player. [Project design specifications](architecture.md#project-des
 
 Shared contract: successful domain mutation captures a prior snapshot, commits effects, derives mood/appearance and publishes once. Failure/no-op preserves model/history and returns feedback separately from the stored successful message. See [action/history contract](architecture.md#action-and-history-contract).
 
+This is the target session-level contract. Step 5 implements domain action validation/effects, State/Strategy behavior and mood feedback; snapshots, notifications and UI integration remain later work.
+
 ## UC-01 Adopt or replace
 
 - **Goal/trigger:** start without a pet or choose New Pet, then submit type/nickname.
@@ -20,7 +22,7 @@ Shared contract: successful domain mutation captures a prior snapshot, commits e
 - **Main:** validate at least 5 coins; FeedCommand follows shared contract; Pet applies character effect/clamping; display result.
 - **Alternatives:** insufficient coins reports reason unchanged; hunger 0 still permits feeding at full cost.
 - **Postconditions:** specified effects, Kirby bonus once, undo available; rejection preserves prior state/history.
-- **Trace/status:** FR-02/03/08; AC-03/07. Pet.feed exists; command/session/UI planned.
+- **Trace/status:** FR-02/03/08; AC-03/07. Pet.feed and mood feedback exist; command/session/UI planned.
 
 ## UC-03 Play
 
@@ -29,7 +31,7 @@ Shared contract: successful domain mutation captures a prior snapshot, commits e
 - **Main:** PlayCommand receives selected Strategy; current State checks permission, then energy cost is checked; shared contract applies effects and Oshawott Training bonus once; display result.
 - **Alternatives:** Tired blocks both; Hungry blocks Training only; insufficient energy rejects unchanged. Hunger/happiness 100 alone never blocks Gentle Play.
 - **Postconditions:** specified effects, mood/feedback and undo updated, or unchanged model/history on rejection.
-- **Trace/status:** FR-02–04/08; AC-03–05/07. Planned.
+- **Trace/status:** FR-02–04/08; AC-03–05/07. Pet.validatePlay/play, State permissions, Strategy effects, character bonus and domain recovery are implemented and unit-tested in Step 5. Command/session/undo/UI remain planned.
 
 ## UC-04 Rest
 
@@ -38,7 +40,7 @@ Shared contract: successful domain mutation captures a prior snapshot, commits e
 - **Main:** validate energy below 100; SleepCommand follows shared contract; free at any hunger/coins; display result.
 - **Alternatives:** full energy reports no change and retains undo; no timed sleeping state.
 - **Postconditions:** specified effects and undo available, or unchanged model/history.
-- **Trace/status:** FR-02/03/08; AC-03/05/07. Pet.sleep exists; command/session/UI planned.
+- **Trace/status:** FR-02/03/08; AC-03/05/07. Pet.sleep and mood feedback exist; command/session/UI planned.
 
 ## UC-05 Customize
 

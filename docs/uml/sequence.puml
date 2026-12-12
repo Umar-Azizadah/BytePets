@@ -16,12 +16,18 @@ Session -> Manager : execute(command)
 Manager -> Command : validate()
 Command -> Pet : validatePlay(strategy)
 Pet -> State : permits(strategy)
-State --> Pet : permission / reason
-Pet -> Strategy : energyCost()
-Strategy --> Pet : 20
+State --> Pet : permission
+alt mood does not permit activity
+  Pet -> State : responseTone()
+  State --> Pet : rejection tone
+else mood permits activity
+  Pet -> Strategy : energyCost()
+  Strategy --> Pet : 20
+  Pet -> Pet : check energy and coin capacity
+end
 Pet --> Command : validation result
 Command --> Manager : validation result
-alt rejected by mood or energy
+alt rejected by mood, energy or coin bounds
   Manager --> Session : failure(reason)
   Session --> UI : failure(reason)
   UI --> Player : show reason
@@ -34,11 +40,14 @@ else accepted
   Pet --> Manager : immutable candidate prior state
   Manager -> Command : execute()
   Command -> Pet : play(strategy)
+  Pet -> Pet : recheck validatePlay(strategy)
   Pet -> Strategy : effects()
   Strategy --> Pet : Training deltas
   Pet -> Pet : apply effects + type bonus once; clamp
   Pet -> Resolver : resolve(pet)
   Resolver --> Pet : next PetState
+  Pet -> State : responseTone() on resolved State
+  State --> Pet : completion tone
   Pet -> Pet : store successful message
   Pet --> Command : success(message)
   Command --> Manager : success(message)
@@ -66,4 +75,9 @@ opt Player requests Undo (prior slot may survive rejection)
     Session --> UI : unavailable reason
   end
 end
+legend bottom
+Step 5 implements Pet validation/play, States, Strategies and MoodResolver.
+Session/commands/history/notifications/UI are prospective; Undo is Step 6.
+The State participant represents the current State role after resolution.
+endlegend
 @enduml

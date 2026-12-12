@@ -37,9 +37,11 @@ package "bytepets.domain" {
     -nickname: String
     -hunger, happiness, energy, coins: int
     -lastActionMessage: String
+    -state: PetState
     -accessories: Set<AccessoryType>
     feed(): ActionResult
     sleep(): ActionResult
+    validatePlay(strategy): ActionResult
     play(strategy): ActionResult
     equip(accessory, selected): ActionResult
     createMemento(): PetMemento
@@ -65,24 +67,31 @@ package "bytepets.domain.factory - Factory Method" {
   class KirbyCreator <<existing>>
 }
 package "bytepets.domain.state - State" {
-  interface PetState {
+  interface PetState <<existing>> {
+    name(): String
     permits(strategy): boolean
-    responseTone()
+    responseTone(): String
   }
-  class HappyState
-  class HungryState
-  class TiredState
-  class MoodResolver {
+  class HappyState <<existing>>
+  class HungryState <<existing>>
+  class TiredState <<existing>>
+  class MoodResolver <<existing>> {
     resolve(pet): PetState
   }
 }
 package "bytepets.domain.play - Strategy" {
-  interface PlayStrategy {
+  interface PlayStrategy <<existing>> {
+    name(): String
     energyCost(): int
-    effects()
+    effects(): PlayEffects
   }
-  class TrainingStrategy
-  class GentlePlayStrategy
+  class PlayEffects <<existing record>> {
+    hungerIncrease: int
+    happinessIncrease: int
+    coinReward: int
+  }
+  class TrainingStrategy <<existing>>
+  class GentlePlayStrategy <<existing>>
 }
 package "bytepets.domain.observer - Observer" {
   interface PetListener {
@@ -139,6 +148,8 @@ PetState ..> PlayStrategy : permission
 MoodResolver ..> PetState : selects
 PlayStrategy <|.. TrainingStrategy
 PlayStrategy <|.. GentlePlayStrategy
+PlayStrategy ..> PlayEffects : supplies values
+Pet ..> PlayEffects : applies with invariants
 PetAppearance <|.. BaseAppearance
 PetAppearance <|.. AccessoryDecorator
 AccessoryDecorator *-- "1" PetAppearance : wraps
@@ -154,7 +165,8 @@ accessory copy and successful message.
 Mood and appearance are derived.
 end note
 legend bottom
-Existing labels reflect Steps 1-4 only; all other types are prospective.
+Existing labels reflect Steps 1-5; all other types are prospective.
+Pet accessory/memento operations remain planned; play/mood operations exist.
 Operations show responsibilities, not frozen Java signatures.
 Composition root and incidental views omitted for readability.
 endlegend

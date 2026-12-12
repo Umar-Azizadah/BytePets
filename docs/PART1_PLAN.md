@@ -1,6 +1,6 @@
 # BytePets — Part 1 plan
 
-Status: Steps 1–4 and the design checkpoint are complete. Domain-level adoption, feeding and sleeping are implemented with unit tests; the UI remains the setup screen. The project's design specifications guide the remaining implementation. Step 5 (State and Strategy) has not begun.
+Status: Steps 1–5 and the design checkpoint are complete. Domain adoption, feed/sleep, mood States, two play Strategies and both character bonuses are implemented with unit tests. The UI remains the setup screen. The project's design specifications guide the remaining implementation. Next: Step 6 (Command, Memento and Observer).
 
 ## 1. Assignment requirements and their evidence
 
@@ -59,7 +59,7 @@ State precedence: energy at or below 20 → Tired; otherwise hunger at or above 
 
 Character differences include starting stats, personalized messages and exactly one small bonus each: Oshawott earns +1 coin from successful Training (7 instead of 6); Kirby reduces hunger by 5 extra points when fed (30 instead of 25). All other rules stay shared. Apply the bonus once inside the action before clamping and notification, never in the UI. Keep the two type checks in focused domain methods using PetType; no bonus interface or extra inheritance hierarchy is needed. Display the bonus on the adoption screen. Sample nicknames accept trimmed text of 1–20 characters; blank or longer values show a validation message. Unicode nicknames are allowed. Repeated unchanged accessory selection is a no-op and does not replace undo history.
 
-Recovery guarantee (required by the user's revision): rest is free and allowed at any hunger whenever energy is below 100. Gentle play is allowed at any hunger when energy is above 20, earns coins even at maximum happiness, and is never blocked just because hunger is 100. No happiness threshold blocks actions. From energy 0 / hunger 100 / coins 0: rest four times to reach energy 100; gentle play five times to reach energy 75 and coins 10; feed twice to reach hunger 50 (Oshawott) or 40 (Kirby), coins 0. The pet is now Happy and can Train. This same bounded path works from any valid initial state: rest to full energy, play gently five times, feed twice. Initial coins only help; hunger is capped at 100. Recovery requires no Undo, Load or new adoption. These values are checked design reasoning, not executed application tests.
+Recovery guarantee (required by the user's revision): rest is free and allowed at any hunger whenever energy is below 100. Gentle play is allowed at any hunger when energy is above 20, earns coins even at maximum happiness, and is never blocked just because hunger is 100. No happiness threshold blocks actions. From energy 0 / hunger 100 / coins 0: rest four times to reach energy 100; gentle play five times to reach energy 75 and coins 10; feed twice to reach hunger 50 (Oshawott) or 40 (Kirby), coins 0. The pet is now Happy and can Train. This same bounded path works from any valid initial state: rest to full energy, play gently five times, feed twice. Initial coins only help; hunger is capped at 100. Recovery requires no Undo, Load or new adoption. Originally design reasoning, this path is now exercised with real domain operations in Step 5 tests for both types; session/GUI acceptance remains later work. At the int storage limit, earning an unrepresentable coin reward fails without mutation; Feed frees capacity.
 
 Accessories: Hat and Bow can be independently equipped and stacked visually. Each may appear only once, in a fixed rendering order. Both are free to keep the coin economy and undo easy to explain. Coins pay for food and are earned from play.
 
@@ -170,7 +170,7 @@ The assignment requires UML without naming diagram types. The project uses the f
 4. **Sequence:** one Training request with success and rejection alternatives, then Undo; show Command, Strategy, State, Memento and Observer interaction without duplicating all activity-flow detail.
 5. **Architecture:** one component/package view showing UI, application, domain and persistence inside a single process, with the save file outside that process.
 
-PlantUML sources and SVG previews are present in `docs/uml/`. Maintain diagrams as implementation evolves and after refactoring; no regeneration is part of this checkpoint. Keep mood precedence in the rules table/text; no separate State diagram or second Class diagram is planned. Link diagrams from the architecture/pattern documents instead of repeating explanations. Steps 1–4 preceded these specifications; preserve that development history.
+PlantUML sources and SVG previews are present in `docs/uml/`. Maintain diagrams as implementation evolves and after refactoring. Step 5 synchronized the Class, Activity, Sequence and architecture views; the Use Case goals are unchanged. Keep mood precedence in the rules table/text; no separate State diagram or second Class diagram is planned. Link diagrams from the architecture/pattern documents instead of repeating explanations. Steps 1–4 preceded these specifications; preserve that development history.
 
 ## 7. Verification plan
 
@@ -258,9 +258,9 @@ Each refactoring entry: original issue → before commit/file → after commit/f
 
 ## 10. Development roadmap and design checkpoint
 
-Progress as of December 11, 2026: Steps 1–4 complete. Step 4 added Factory Method adoption, validated Pet identity/stats, feeding with Kirby's bonus, free sleep, clamping and failure results that preserve pet data. Its Maven verification passed with 53 tests and no failures/errors/skips; see `testing.md`. The design checkpoint is now complete. Step 5 (State/Strategy play and Oshawott's Training bonus) has not begun. Commands/undo, persistence, accessories, UI integration and application acceptance remain scheduled later. Completed setup checks are retained in `testing.md` and `setup.md`. No `part1-initial` tag yet; the complete application must exist first.
+Progress as of December 11, 2026: Steps 1–5 complete. Step 4's domain implementation passed 53 tests. Step 5 added the specified States, resolver, Training/Gentle Play Strategies, Oshawott's Training bonus, mood feedback and domain recovery. Its Maven run passed 99 tests with no failures/errors/skips; details and historical setup results remain in `testing.md`. UML sources/previews are synchronized. Next is Step 6: commands, one-level undo and notifications. Persistence, accessories, UI integration and session/GUI acceptance remain later work. No `part1-initial` tag yet; the complete application must exist first.
 
-**Design checkpoint — complete:** reviewed [requirements](requirements.md), [use cases](use-cases.md), [acceptance criteria](acceptance-criteria.md), [architecture](architecture.md) and all five [UML views](architecture.md#project-design-specifications). These are the project's design specifications for remaining implementation. Reference the relevant artifacts before each feature and maintain their consistency with the code. This checkpoint followed Steps 1–4 and introduced no changes to application code, gameplay rules, architecture, patterns or scope. Step 5 remains unstarted.
+**Design checkpoint — complete:** reviewed [requirements](requirements.md), [use cases](use-cases.md), [acceptance criteria](acceptance-criteria.md), [architecture](architecture.md) and all five [UML views](architecture.md#project-design-specifications). These are the project's design specifications for remaining implementation. Reference the relevant artifacts before each feature and maintain their consistency with the code. This checkpoint followed Steps 1–4 and introduced no application changes itself; Step 5 was subsequently implemented from those specifications.
 
 1. Incorporate the accepted plan revisions and repository guidance. Then proceed to setup and implementation using the revised scope.
 2. Establish repository and short baseline docs. Check target machine, JDK and IntelliJ installation; select compatible supported Java/JavaFX/plugin versions at that time.
@@ -275,7 +275,7 @@ Progress as of December 11, 2026: Steps 1–4 complete. Step 4 added Factory Met
 11. Synchronize final diagrams/docs; run final build/unit/acceptance checks; verify the documented Maven build/run from a fresh checkout; tag `part1-final`.
 12. Rehearse and record the 7–9 minute Part 1 segment. Keep material ready to combine with the separately developed Part 2 segment into the required final video.
 
-Use the project design specifications for the remaining roadmap steps and keep diagrams current throughout development and after refactoring. Preserve completed work and existing prompt logs. Completion of this documentation checkpoint does not begin Step 5.
+Use the project design specifications for the remaining roadmap steps and keep diagrams current throughout development and after refactoring. Preserve completed work and existing prompt logs; do not repeat completed steps without a blocking issue.
 
 ## 11. Submission checklist and video outline
 

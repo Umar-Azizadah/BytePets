@@ -42,4 +42,6 @@ These formalize approved quality goals; the professor imposes no timing SLA or c
 
 Two screens, two activities, three moods, two accessories, one save slot, one undo level. No login, collection, breeding, timers/decay, death, inventory, redo, services, database, custom installer or distribution packaging.
 
-At commit `41ddb1e7154a221424935cfacfde620ed15b36f2`: domain adoption/validation, feed/Kirby bonus, sleep and Factory Method exist. JavaFX still shows setup only. State/Strategy/play, session/commands/undo/notifications, decorators, persistence and gameplay UI remain prospective. Earlier results are in [testing.md](testing.md); this specification claims no new application test execution.
+At commit `41ddb1e7154a221424935cfacfde620ed15b36f2`, domain adoption/validation, feed/Kirby bonus, sleep and Factory Method existed before these design specifications.
+
+Step 5 adds State/Strategy play, mood resolution after successful actions, Oshawott's Training bonus and domain recovery tests (FR-03/04 and the domain portion of FR-08). The current domain implementation follows AC-03–05; session/GUI acceptance is still pending. JavaFX remains the setup screen. Session/commands/undo/notifications, decorators, persistence and gameplay UI remain prospective. Actual execution results are in [testing.md](testing.md).

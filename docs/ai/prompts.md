@@ -181,3 +181,15 @@ Finalize the design checkpoint, but do not begin Step 5 yet.
 ```
 
 **Significant outcomes:** Reviewed the requirements, use cases, acceptance criteria, architecture and five UML sources; finalized the design checkpoint and linked them as the project's design specifications. Simplified active workflow wording in the plan, AGENTS.md and related documentation while preserving the Steps 1–4 history. Checked local specification links and existing diagram structure without regeneration. Application/test files, diagram files and all earlier prompt entries were preserved. No application tests were rerun and Step 5 did not begin.
+
+## P-009 — Implement State and Strategy
+
+**Purpose:** Complete Step 5 from the project design specifications, with mood/play tests and synchronized documentation/UML.
+
+**Actual prompt:**
+
+```text
+Proceed with Step 5: implement State and Strategy using the project's design specifications. Follow AGENTS.md, add relevant tests, and maintain the documentation, UML diagrams, and actual prompt log.
+```
+
+**Significant outcomes:** Implemented Happy/Hungry/Tired State behavior, MoodResolver, Training/Gentle Play Strategies and immutable PlayEffects. Pet now validates and applies play effects/bonuses, recomputes mood after successful actions and preserves data/message/State on rejection. Added integer-overflow protection for coin rewards. The Maven test run passed 99 cases with no failures/errors/skips, including the specified recovery path for both types. Updated the affected documentation and rendered/inspected Class, Activity, Sequence and architecture previews; Use Case goals remain unchanged. No application dependency was added. Session, commands, undo, accessories, persistence and gameplay UI remain later steps; Step 6 is next.

@@ -32,7 +32,7 @@ No UI or file-I/O imports.
 Rules and bonuses stay here.
 end note
 legend bottom
-Target design; only setup UI, core Pet/actions and factories exist at Step 4.
+Target design; setup UI, Pet/actions/factories and State/Strategy exist at Step 5.
 Packages share one process/deployment. No services, database or broker.
 Arrows show dependencies, not independently deployed components.
 endlegend

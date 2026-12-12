@@ -7,7 +7,7 @@ repeat
 or accessory change;
   :Session submits command;
   :Validate without mutation
-(State + energy for Play);
+(State, energy and coin bounds for Play);
   if (Valid and changes model?) then (yes)
     :Capture candidate prior PetMemento;
     :Execute domain action;
@@ -31,5 +31,7 @@ note right
 Save/Load/adoption/Undo have separate session flows.
 Recovery never requires Undo, Load or replacement.
 Full rules: PART1_PLAN.md Section 2.
+Step 5 implements Pet validation/effects/mood and domain recovery.
+Session, history, notification and gameplay UI remain target flows.
 end note
 @enduml

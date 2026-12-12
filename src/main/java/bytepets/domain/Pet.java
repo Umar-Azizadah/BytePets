@@ -1,5 +1,11 @@
 package bytepets.domain;
 
+import bytepets.domain.play.PlayEffects;
+import bytepets.domain.play.PlayStrategy;
+import bytepets.domain.play.TrainingStrategy;
+import bytepets.domain.state.MoodResolver;
+import bytepets.domain.state.PetState;
+
 import java.util.Objects;
 
 /** Mutable pet data and rules, independent of JavaFX and persistence. */
@@ -14,6 +20,7 @@ public final class Pet {
     private int energy;
     private int coins;
     private String lastActionMessage;
+    private PetState state;
 
     /** Initial data must be valid; action effects are clamped instead of rejected. */
     public Pet(PetType type, String nickname, int hunger, int happiness, int energy, int coins) {
@@ -26,6 +33,7 @@ public final class Pet {
             throw new IllegalArgumentException("Coins cannot be negative");
         }
         this.coins = coins;
+        this.state = MoodResolver.resolve(this);
         this.lastActionMessage = type == PetType.OSHAWOTT
                 ? this.nickname + " the Oshawott is ready for an adventure!"
                 : this.nickname + " the Kirby says poyo! Let's find a snack.";
@@ -57,13 +65,54 @@ public final class Pet {
                 : nickname + " takes a cozy nap and dreams about snacks.");
     }
 
+    /** Read-only eligibility check for callers such as the future PlayCommand. */
+    public ActionResult validatePlay(PlayStrategy strategy) {
+        Objects.requireNonNull(strategy, "Play activity is required");
+        if (!state.permits(strategy)) {
+            return new ActionResult(false,
+                    nickname + " cannot do " + strategy.name() + " right now. " + state.responseTone());
+        }
+        if (strategy.energyCost() < 0) {
+            throw new IllegalArgumentException("Activity energy cost cannot be negative");
+        }
+        if (energy < strategy.energyCost()) {
+            return new ActionResult(false, strategy.name() + " needs " + strategy.energyCost() + " energy.");
+        }
+        long nextCoins = (long) coins + strategy.effects().coinReward() + trainingBonus(strategy);
+        if (nextCoins > Integer.MAX_VALUE) {
+            return new ActionResult(false, "Coin balance is full. Feed your pet before earning more coins.");
+        }
+        return new ActionResult(true, "Ready for " + strategy.name() + ".");
+    }
+
+    public ActionResult play(PlayStrategy strategy) {
+        ActionResult validation = validatePlay(strategy);
+        if (!validation.success()) {
+            return validation;
+        }
+
+        PlayEffects effects = strategy.effects();
+        energy = clampStat(energy - strategy.energyCost());
+        hunger = clampStat((long) hunger + effects.hungerIncrease());
+        happiness = clampStat((long) happiness + effects.happinessIncrease());
+        coins = (int) ((long) coins + effects.coinReward() + trainingBonus(strategy));
+        return completeAction(type == PetType.OSHAWOTT
+                ? nickname + " gives " + strategy.name() + " an enthusiastic effort!"
+                : nickname + " enjoys " + strategy.name() + ". Poyo!");
+    }
+
+    private int trainingBonus(PlayStrategy strategy) {
+        return type == PetType.OSHAWOTT && strategy instanceof TrainingStrategy ? 1 : 0;
+    }
+
     private int feedingHungerReduction() {
         return type == PetType.KIRBY ? 30 : 25;
     }
 
     private ActionResult completeAction(String message) {
-        lastActionMessage = message;
-        return new ActionResult(true, message);
+        state = MoodResolver.resolve(this);
+        lastActionMessage = message + " " + state.responseTone();
+        return new ActionResult(true, lastActionMessage);
     }
 
     private static String validateNickname(String nickname) {
@@ -85,8 +134,8 @@ public final class Pet {
         return value;
     }
 
-    private static int clampStat(int value) {
-        return Math.max(0, Math.min(MAX_STAT, value));
+    private static int clampStat(long value) {
+        return (int) Math.max(0, Math.min(MAX_STAT, value));
     }
 
     public PetType getType() {
@@ -115,5 +164,9 @@ public final class Pet {
 
     public String getLastActionMessage() {
         return lastActionMessage;
+    }
+
+    public PetState getState() {
+        return state;
     }
 }
