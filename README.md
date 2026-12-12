@@ -2,7 +2,7 @@
 
 CS3560 final project, Part 1: a single-process JavaFX virtual pet application. Repository: [Umar-Azizadah/BytePets](https://github.com/Umar-Azizadah/BytePets).
 
-**Current stage:** roadmap Steps 1–6 complete. The application layer adds commands, one-level undo, confirmed replacement and read-only notifications to the tested pet rules. The window still checks JavaFX setup only; UI integration comes in Step 8. Next is Step 7: accessories/Decorator and local persistence.
+**Current stage:** roadmap Steps 1–7 complete. The tested backend includes all seven patterns, accessory customization, undo and local Save/Load. The window still checks JavaFX setup only. Next is Step 8: the adoption and pet screens.
 
 ## Windows quick start
 
@@ -24,6 +24,8 @@ java -version
 The first wrapper run downloads Maven; the first build downloads dependencies. Close the window to end `javafx:run`. On macOS/Linux with JDK 25: `sh mvnw clean test` and `sh mvnw javafx:run`; the Windows launch is the verified target.
 
 See [Windows and IntelliJ setup](docs/setup.md) for the exact IDE steps and troubleshooting. The JDK path above is machine-specific; do not copy it unchanged on another computer.
+
+Local storage uses one explicit slot at `user.home/.bytepets/pet.properties` (normally `.bytepets` inside your Windows user folder). Save writes the current pet; successful Load restores it and clears Undo. The backend provides these operations now; their screen controls arrive in Step 8. Tests use isolated temporary paths rather than this personal save slot.
 
 ## Build choices
 

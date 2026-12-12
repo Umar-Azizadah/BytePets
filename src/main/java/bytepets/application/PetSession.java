@@ -4,6 +4,8 @@ import bytepets.application.command.FeedCommand;
 import bytepets.application.command.PetCommand;
 import bytepets.application.command.PlayCommand;
 import bytepets.application.command.SleepCommand;
+import bytepets.application.command.EquipAccessoryCommand;
+import bytepets.domain.AccessoryType;
 import bytepets.domain.ActionResult;
 import bytepets.domain.Pet;
 import bytepets.domain.PetType;
@@ -12,6 +14,9 @@ import bytepets.domain.factory.OshawottCreator;
 import bytepets.domain.observer.PetListener;
 import bytepets.domain.observer.PetViewData;
 import bytepets.domain.play.PlayStrategy;
+import bytepets.persistence.PetSaveRepository;
+
+import java.io.IOException;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -24,12 +29,23 @@ public final class PetSession {
     private final List<PetListener> listeners = new ArrayList<>();
     private Pet pet;
     private CommandManager commandManager;
+    private final PetSaveRepository repository;
 
     public PetSession() {
+        this(new PetSaveRepository());
+    }
+
+    public PetSession(PetSaveRepository repository) {
+        this.repository = Objects.requireNonNull(repository);
     }
 
     // Package access supports explicit boundary-state fixtures without a player-facing debug API.
     PetSession(Pet initialPet) {
+        this(initialPet, new PetSaveRepository());
+    }
+
+    PetSession(Pet initialPet, PetSaveRepository repository) {
+        this(repository);
         install(Objects.requireNonNull(initialPet));
     }
 
@@ -70,6 +86,34 @@ public final class PetSession {
 
     public ActionResult sleep() {
         return pet == null ? noPet() : execute(new SleepCommand(pet));
+    }
+
+    public ActionResult equip(AccessoryType accessory, boolean selected) {
+        return pet == null ? noPet() : execute(new EquipAccessoryCommand(pet, accessory, selected));
+    }
+
+    public ActionResult save() {
+        if (pet == null) {
+            return noPet();
+        }
+        try {
+            repository.save(pet);
+            return new ActionResult(true, "Pet saved.");
+        } catch (IOException exception) {
+            return new ActionResult(false, "Could not save pet: " + exception.getMessage());
+        }
+    }
+
+    public ActionResult load() {
+        Pet candidate;
+        try {
+            candidate = repository.load();
+        } catch (IOException exception) {
+            return new ActionResult(false, "Could not load pet: " + exception.getMessage());
+        }
+        install(candidate);
+        publishChange();
+        return new ActionResult(true, "Pet loaded.");
     }
 
     public ActionResult execute(PetCommand command) {

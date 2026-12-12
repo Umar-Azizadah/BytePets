@@ -53,7 +53,7 @@ else accepted
   Command --> Manager : success(message)
   Manager -> Manager : install candidate as undo
   Manager --> Session : success(message)
-  Session -> Session : build PetViewData (canUndo = true)
+  Session -> Session : build decorated PetViewData (canUndo = true)
   Session -> UI : onChanged(view) [once]
   UI -> UI : redraw stats/mood/appearance/message
   Session --> UI : success(message)
@@ -69,9 +69,9 @@ opt Player requests Undo (prior slot may survive rejection)
     Pet --> Manager : restored complete state
     Manager -> Manager : clear undo
     Manager --> Session : success
-    Session -> Session : build PetViewData (canUndo = false)
+    Session -> Session : rebuild decorated PetViewData (canUndo = false)
     Session -> UI : onChanged(view) [once]
-    UI -> UI : rebuild appearance and redraw prior message
+    UI -> UI : render restored layers and prior message
     Session --> UI : success(Last action undone)
   else no snapshot
     Manager --> Session : unavailable
@@ -81,7 +81,7 @@ end
 legend bottom
 Session constructs receiver-bound commands; UI needs no mutable Pet access.
 PetViewData contains detached values and Undo availability before notification.
-Gameplay UI/appearance remain target work; core command/undo flow is implemented.
+Decorated layers rebuild from restored accessory IDs; gameplay UI remains target work.
 The State participant represents the current State role after resolution.
 endlegend
 @enduml

@@ -205,3 +205,15 @@ Proceed with Step 6: implement Command, Memento, and Observer using the project'
 ```
 
 **Significant outcomes:** Implemented Feed/Play/Sleep commands, immutable originator-bound PetMemento, one-slot CommandManager, PetSession adoption/replacement and read-only PetListener/PetViewData notifications. Failed/no-op actions retain prior history/message and emit no change event; Undo restores prior values/message and derives mood. The final Maven run passed 138 cases, including 15 real application acceptance cases, with no failures/errors/skips. Updated affected docs and only Class/Sequence UML sources/previews for concrete APIs and session-owned command construction; other diagrams stayed untouched. Accessory commands/snapshot extensions, Decorator and persistence remain Step 7; gameplay UI remains Step 8. No new dependency or initial-implementation tag was added.
+
+## P-011 — Implement accessories, Decorator and local saves
+
+**Purpose:** Complete Step 7 from the project design specifications, with accessory/history integration, decorated appearance, validated local persistence and relevant tests.
+
+**Actual prompt:**
+
+```text
+Proceed with Step 7: implement accessories, Decorator, and local saving/loading using the project's design specifications. Follow AGENTS.md, add relevant tests, maintain the prompt log, and update documentation and UML only where needed.
+```
+
+**Significant outcomes:** Implemented free Hat/Bow commands, defensive accessory snapshots/views, recursive appearance decorators and version-1 UTF-8 Properties persistence. Save preserves history; validated Load resets it and publishes once; failed loads/writes preserve current progress and the prior save. Maven passed 195 cases, including 31 application acceptance cases, with no failures/errors/skips. Updated affected documentation and only Class/Sequence UML sources/previews for concrete APIs. No new dependencies; gameplay UI remains Step 8 and GUI/restart checks remain pending.

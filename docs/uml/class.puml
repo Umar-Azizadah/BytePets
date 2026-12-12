@@ -8,15 +8,17 @@ package "bytepets.ui" {
 }
 package "bytepets.application" {
   class PetSession {
+    -repository: PetSaveRepository
     adopt(type, nickname, confirmReplacement)
     feed(): ActionResult
     play(strategy): ActionResult
     sleep(): ActionResult
+    equip(accessory, selected): ActionResult
     execute(command)
     undo()
     getView(): Optional<PetViewData>
-    save()
-    load()
+    save(): ActionResult
+    load(): ActionResult
     addListener(listener)
     removeListener(listener)
   }
@@ -52,6 +54,7 @@ package "bytepets.domain" {
     validateFeed(): ActionResult
     validateSleep(): ActionResult
     validatePlay(strategy): ActionResult
+    validateEquip(accessory, selected): ActionResult
     play(strategy): ActionResult
     equip(accessory, selected): ActionResult
     createMemento(): PetMemento
@@ -71,6 +74,7 @@ package "bytepets.domain" {
     ~type: PetType
     ~nickname, lastActionMessage: String
     ~hunger, happiness, energy, coins: int
+    ~accessories: Set<AccessoryType>
   }
 }
 package "bytepets.domain.factory - Factory Method" {
@@ -117,12 +121,21 @@ package "bytepets.domain.observer - Observer" {
     nickname, mood, lastActionMessage: String
     hunger, happiness, energy, coins: int
     canUndo: boolean
+    accessories: Set<AccessoryType>
+    appearanceDescription: String
+    layers: List<AppearanceLayer>
   }
 }
 package "bytepets.domain.appearance - Decorator" {
   interface PetAppearance {
-    description()
-    layers()
+    description(): String
+    layers(): List<AppearanceLayer>
+  }
+  enum AppearanceLayer {
+    OSHAWOTT
+    KIRBY
+    HAT
+    BOW
   }
   class BaseAppearance
   abstract class AccessoryDecorator
@@ -131,13 +144,15 @@ package "bytepets.domain.appearance - Decorator" {
 }
 package "bytepets.persistence" {
   class PetSaveRepository {
+    -savePath: Path
+    PetSaveRepository(path)
     save(pet)
     load(): Pet
   }
 }
 PetController ..|> PetListener
 PetController --> PetSession
-PetController ..> PetAppearance : renders plain layers
+PetController ..> PetViewData : renders description / plain layers
 PetSession "1" *-- "0..1" Pet : active
 PetSession *-- CommandManager
 PetSession o-- "0..*" PetListener : subscribers
@@ -179,19 +194,20 @@ PetAppearance <|.. AccessoryDecorator
 AccessoryDecorator *-- "1" PetAppearance : wraps
 AccessoryDecorator <|-- HatDecorator
 AccessoryDecorator <|-- BowDecorator
-PetSession ..> BaseAppearance : rebuild from IDs
-PetSession ..> HatDecorator
-PetSession ..> BowDecorator
+PetViewData ..> BaseAppearance : rebuild from IDs
+PetViewData ..> HatDecorator
+PetViewData ..> BowDecorator
+PetAppearance ..> AppearanceLayer : plain visual IDs
 PetSaveRepository ..> Pet : validated values
 note bottom of PetMemento
 Snapshot is bound to its originator; caretaker cannot inspect values.
-Identity/stats/message exist; accessory copy joins the model in Step 7.
+Identity/stats/message and a defensive copy of accessory IDs.
 Mood and appearance are derived.
 end note
 legend bottom
 Existing labels identify domain types present before the application layer.
-PetSession, commands, history and observer values now exist.
-Accessory operations/command, decorators, persistence and gameplay UI remain planned.
+Session, commands, snapshots, observers, decorators and persistence are implemented.
+PetController/gameplay UI remain planned; view values include decorated layers.
 Operations show responsibilities, not frozen Java signatures.
 Composition root and incidental views omitted for readability.
 endlegend

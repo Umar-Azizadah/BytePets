@@ -7,6 +7,8 @@ import bytepets.domain.state.MoodResolver;
 import bytepets.domain.state.PetState;
 
 import java.util.Objects;
+import java.util.EnumSet;
+import java.util.Set;
 
 /** Mutable pet data and rules, independent of JavaFX and persistence. */
 public final class Pet {
@@ -21,6 +23,7 @@ public final class Pet {
     private int coins;
     private String lastActionMessage;
     private PetState state;
+    private final EnumSet<AccessoryType> accessories = EnumSet.noneOf(AccessoryType.class);
 
     /** Initial data must be valid; action effects are clamped instead of rejected. */
     public Pet(PetType type, String nickname, int hunger, int happiness, int energy, int coins) {
@@ -37,6 +40,18 @@ public final class Pet {
         this.lastActionMessage = type == PetType.OSHAWOTT
                 ? this.nickname + " the Oshawott is ready for an adventure!"
                 : this.nickname + " the Kirby says poyo! Let's find a snack.";
+    }
+
+    /** Complete, validated model values for loading; no commands or history are reconstructed. */
+    public Pet(PetType type, String nickname, int hunger, int happiness, int energy, int coins,
+               Set<AccessoryType> accessories, String lastActionMessage) {
+        this(type, nickname, hunger, happiness, energy, coins);
+        Set<AccessoryType> copy = Set.copyOf(accessories);
+        if (lastActionMessage == null || lastActionMessage.isBlank()) {
+            throw new IllegalArgumentException("Successful message is required");
+        }
+        this.accessories.addAll(copy);
+        this.lastActionMessage = lastActionMessage;
     }
 
     public ActionResult validateFeed() {
@@ -117,6 +132,32 @@ public final class Pet {
                 : nickname + " enjoys " + strategy.name() + ". Poyo!");
     }
 
+    public ActionResult validateEquip(AccessoryType accessory, boolean selected) {
+        Objects.requireNonNull(accessory, "Accessory is required");
+        if (accessories.contains(accessory) == selected) {
+            return new ActionResult(false, "Accessory selection is unchanged.");
+        }
+        return new ActionResult(true, "Ready to customize.");
+    }
+
+    public ActionResult equip(AccessoryType accessory, boolean selected) {
+        ActionResult validation = validateEquip(accessory, selected);
+        if (!validation.success()) {
+            return validation;
+        }
+        if (selected) {
+            accessories.add(accessory);
+        } else {
+            accessories.remove(accessory);
+        }
+        return completeAction(nickname + (selected ? " put on " : " removed ")
+                + (accessory == AccessoryType.HAT ? "a hat." : "a bow."));
+    }
+
+    public Set<AccessoryType> getAccessories() {
+        return Set.copyOf(accessories);
+    }
+
     public PetMemento createMemento() {
         return new PetMemento(this);
     }
@@ -131,6 +172,8 @@ public final class Pet {
         energy = memento.energy;
         coins = memento.coins;
         lastActionMessage = memento.lastActionMessage;
+        accessories.clear();
+        accessories.addAll(memento.accessories);
         state = MoodResolver.resolve(this);
     }
 

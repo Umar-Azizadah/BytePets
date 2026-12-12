@@ -1,6 +1,6 @@
 # BytePets — Part 1 plan
 
-Status: Steps 1–6 and the design checkpoint are complete. Core actions now run through commands, one-level history and read-only session notifications, with unit and application acceptance tests. The UI remains the setup screen. Next: Step 7 (accessories/Decorator and local persistence).
+Status: Steps 1–7 and the design checkpoint are complete. Accessories use Decorator and the command/history path; validated local saving/loading is implemented. All seven patterns have backend implementations with unit and application acceptance tests. The UI remains the setup screen. Next: Step 8 (two-screen gameplay UI).
 
 ## 1. Assignment requirements and their evidence
 
@@ -258,7 +258,7 @@ Each refactoring entry: original issue → before commit/file → after commit/f
 
 ## 10. Development roadmap and design checkpoint
 
-Progress as of December 11, 2026: Steps 1–6 complete. Step 4 passed 53 cases and Step 5 passed 99. Step 6 adds Feed/Play/Sleep commands, originator-bound PetMemento, one-slot CommandManager and PetSession/Observer coordination. Its final Maven run passed 138 cases, including 15 application acceptance cases, with no failures/errors/skips; details and historical results remain in `testing.md`. Class/Sequence UML reflects the concrete APIs; other diagram flows/boundaries are unchanged. Step 7 extends commands/snapshots/views with accessories and adds Decorator/persistence. UI integration, persistence/accessory acceptance and GUI checks remain later work. No `part1-initial` tag yet; the complete application must exist first.
+Progress as of December 11, 2026: Steps 1–7 complete. Step 7 adds free Hat/Bow commands, defensive accessory snapshots/views, recursive appearance decorators and validated version-1 local saves. The Maven run passed 195 cases, including 31 application acceptance cases, with no failures/errors/skips; details and historical results remain in `testing.md`. Only Class/Sequence UML needed concrete API updates. Next is Step 8 UI integration; GUI acceptance and actual restart/load checks remain pending. No `part1-initial` tag yet; the complete application must exist first.
 
 **Design checkpoint — complete:** reviewed [requirements](requirements.md), [use cases](use-cases.md), [acceptance criteria](acceptance-criteria.md), [architecture](architecture.md) and all five [UML views](architecture.md#project-design-specifications). These are the project's design specifications for remaining implementation. Reference the relevant artifacts before each feature and maintain their consistency with the code. This checkpoint followed Steps 1–4 and introduced no application changes itself; Step 5 was subsequently implemented from those specifications.
 

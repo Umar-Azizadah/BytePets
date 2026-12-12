@@ -20,4 +20,4 @@ Use JUnit 5 domain units for boundaries and real PetSession/commands/repository 
 
 Additional unit/review evidence: constructor invariants; Strategy/State separation; real recursive decorator delegation; listener removal. Source review verifies NFR-02/04/08/09 and seven authentic patterns; test names alone are not pattern evidence. Asset, refactoring and submission gates remain in the approved plan.
 
-Step 5 supplies domain test evidence for AC-03–05, including the specified recovery path for both characters. This does not complete their session/GUI acceptance levels; those require the application layer and UI. See [testing.md](testing.md) for executed cases and results.
+Steps 5–7 supply domain and application evidence for the action/recovery, customization, undo and persistence criteria. Step 7 verifies round trips in fresh backend sessions; GUI acceptance and actual process-restart checks remain pending. See [testing.md](testing.md) for executed cases and results.

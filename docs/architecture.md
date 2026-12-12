@@ -4,7 +4,7 @@
 
 Baseline: [PART1_PLAN.md](PART1_PLAN.md), Sections 2–7 and 10, and the local professor assignment `docs/assignment/CS_2026_Final.docx`. Implementation snapshot before these specifications: commit `41ddb1e7154a221424935cfacfde620ed15b36f2`. The original assignment stays local and ignored by Git.
 
-The project's design specifications comprise the [requirements](requirements.md), [use cases](use-cases.md), [acceptance criteria](acceptance-criteria.md), architecture and UML views below. Reference them before implementing remaining features and use the acceptance criteria to verify behavior. The design checkpoint and Steps 1–6 are complete. Next is Step 7; architecture, patterns and scope remain as specified.
+The project's design specifications comprise the [requirements](requirements.md), [use cases](use-cases.md), [acceptance criteria](acceptance-criteria.md), architecture and UML views below. Reference them before implementing remaining features and use the acceptance criteria to verify behavior. The design checkpoint and Steps 1–7 are complete. Next is Step 8; architecture, patterns and scope remain as specified.
 
 | View | Individual PlantUML source | Preview |
 | --- | --- | --- |
@@ -16,7 +16,7 @@ The project's design specifications comprise the [requirements](requirements.md)
 
 ## Current versus intended design
 
-Steps 1–4 preceded these design specifications. Step 5 implemented State/Strategy play. Step 6 adds PetSession, Feed/Play/Sleep commands, one-slot CommandManager history, PetMemento and PetListener/PetViewData. Existing gameplay rules and immutable identity are preserved. BytePetsApp still shows setup only; accessories, persistence and gameplay UI remain target work. Execution results are in [testing.md](testing.md).
+Steps 1–4 preceded these design specifications. Step 5 implemented State/Strategy play, and Step 6 added commands/history/notifications. Step 7 completes accessory commands, Decorator appearance and local persistence, including accessory snapshots and session Save/Load. Existing gameplay rules and immutable identity are preserved. BytePetsApp still shows setup only; gameplay UI integration remains Step 8. Execution results are in [testing.md](testing.md).
 
 ## Boundaries and responsibilities
 
@@ -56,17 +56,29 @@ Step 6 API details:
 
 - UI callers use `PetSession.feed/play/sleep`; the session constructs receiver-bound commands and runs them through `execute`. It exposes `Optional<PetViewData>`, not the mutable Pet. The general command entry point rejects commands targeting another or previously replaced pet.
 - Feed/Sleep commands share read-only `Pet.validateFeed/validateSleep`; PlayCommand uses validatePlay. Domain operations recheck their own preconditions. CommandManager retains the candidate memento only on successful execution; failures/no-ops keep the previous slot.
-- PetMemento stores immutable identity/stat/message values with no public data accessors. It is bound to its originating Pet; restore rejects a foreign snapshot, restores values/message and derives mood without replacing the saved message with Undo feedback. Accessory IDs and their defensive copy join this snapshot in Step 7.
+- PetMemento stores immutable identity/stat/message values and a defensive accessory-ID copy with no public data accessors. It is bound to its originating Pet; restore rejects a foreign snapshot, restores values/message/accessories and derives mood without replacing the saved message with Undo feedback.
 - `adopt(type, nickname)` starts a session; replacing an active pet requires `adopt(type, nickname, true)` after confirmation. Invalid input or declined replacement leaves the current pet/history untouched. Installation constructs a fresh manager, clearing undo.
 - Notifications carry a detached immutable PetViewData, including mood and `canUndo`, after history is finalized. Registration is idempotent; removal applies to future events. Dispatch copies the subscriber list; a callback exception is logged without invalidating the committed action or blocking other listeners. No registration/failure/no-op event is emitted.
 
-The Class diagram specifies the concrete view/command APIs; the Sequence diagram now shows session-owned command creation and finalized Undo availability before callbacks. Their previews were updated for these implementation details. Use Case, Activity and architecture diagram flows/boundaries did not change. No Save/Load or accessory stubs were added ahead of Step 7.
+The Class diagram specifies the concrete view/command APIs; the Sequence diagram shows session-owned command creation and finalized Undo availability before callbacks. Step 7 updates those two views for accessory collections and decorated layer data. Use Case, Activity and architecture diagram flows/boundaries did not change.
+
+## Accessory and appearance implementation
+
+AccessoryType is HAT/BOW. `Pet.validateEquip/equip` and EquipAccessoryCommand use the existing command/history path. Repeating an unchanged selection returns failure/no-op without changing the message or undo slot. Successful selection changes are free and update no meters or coins.
+
+`PetViewData.from` rebuilds a fresh BaseAppearance, optionally wrapped by HatDecorator and then BowDecorator, regardless of selection order. Each wrapper delegates to its contained PetAppearance and extends its description and immutable AppearanceLayer list. These are plain visual IDs, not JavaFX nodes or image files; the UI will map them to assets. PetViewData copies its accessory Set and layer List, so retained observer values cannot change. Undo and Load rebuild the chain from restored IDs rather than retaining mutable/stale decorators.
 
 ## Persistence contract
 
 One explicit slot: `user.home/.bytepets/pet.properties`; override path for tests. Version-1 Java Properties fields: `version`, `type`, `nickname`, `hunger`, `happiness`, `energy`, `coins`, `accessories`, `lastActionMessage`. Accessories: unique HAT/BOW IDs in fixed order; empty value means none. Unicode round-trips. Mood, wrappers, listeners and undo are not stored; no Java object serialization.
 
 Validate all required keys, version, enum/unique accessory IDs, integer bounds and nickname before installing a candidate. Save writes/closes a sibling temporary file, then attempts atomic replacement. If unsupported, use ordinary replacement only where prior-save preservation can be upheld; otherwise report failure, leaving old save untouched. Never delete old save first. No crash-durability promise beyond the specified failure contract; no autosave/offline progression.
+
+PetSaveRepository uses UTF-8 Readers/Writers with Properties, and its Path constructor provides an explicit test slot. Loading constructs a complete validated Pet, including a copied accessory Set and the saved successful message; only then does PetSession install it and reset history. Unknown/duplicate accessory IDs, invalid numeric/name/message values, missing fields, unsupported versions and malformed input are reported as file errors. Input accessory order is normalized to the fixed rendering order; saves always write HAT before BOW.
+
+`PetSession.save` neither changes the current view/history nor publishes an event. `load` publishes once after successful installation, works without a current pet, and preserves the current model/history on failure. Adoption still leaves the disk slot unchanged until explicit Save.
+
+Replacement uses ATOMIC_MOVE. If atomic move is unsupported and the slot already exists, Save reports failure and retains it; only a first save may fall back to a move without replacement. This follows the [JDK Files.move contract](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Files.html#move(java.nio.file.Path,java.nio.file.Path,java.nio.file.CopyOption...)), which does not guarantee prior-file preservation after a failed non-atomic replacement. Failed staging writes clean up their temporary file; the old save is never deliberately deleted. No repository interface or new dependency was needed.
 
 ## Major design decisions
 

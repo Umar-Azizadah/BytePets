@@ -61,3 +61,19 @@ The observer-error test deliberately throws one callback exception, so one logge
 Only Class and Sequence UML sources/previews changed: concrete command/view APIs, session-owned command construction, opaque snapshots and Undo availability before notifications. Both rendered successfully with the existing standalone PlantUML tool and their PNG previews were visually inspected. Other diagram sources/previews were left untouched.
 
 Six design patterns are now implemented. Accessory commands, defensive accessory copies/appearance restoration and Decorator are Step 7, alongside persistence. GUI acceptance, save/load acceptance and the complete initial-implementation tag remain pending. No runtime or test dependency was added.
+
+## Step 7 unit and application acceptance verification — December 11, 2026
+
+Executed `.\mvnw.cmd -o -B test` with JDK 25: **195 tests, 0 failures, 0 errors, 0 skipped; BUILD SUCCESS**. The previous 138 cases passed alongside 41 new unit and 16 new application acceptance cases (31 application acceptance cases overall).
+
+| New suite | Cases | Specification evidence |
+| --- | ---: | --- |
+| `PetAppearanceTest` | 3 | Base and individual appearances for both types, recursive decorator delegation and immutable layers (AC-06) |
+| `PetAccessoryTest` | 5 | Free customization at boundary stats, no-op validation, defensive snapshots/loaded selections/view collections (AC-06/07) |
+| `PetCustomizationAcceptanceTest` | 4 | Fixed Base → Hat → Bow order regardless of selection order, removal/Undo, exact messages and notification/history behavior (AC-06/07) |
+| `PetSaveRepositoryTest` | 33 | Unicode round trips, all nine fields, repeated replacement, missing/invalid fields, malformed UTF-8/Properties, accessory normalization, staged-write and invalid-parent failures (AC-08) |
+| `PetPersistenceAcceptanceTest` | 12 | Fresh-session round trips and character bonuses, successful/failed Load history/events, failed Save preservation, explicit-save adoption behavior and empty-session handling (AC-08/09) |
+
+Tests use temporary paths, never the player's default save. A reproducible UTF-8 encoding failure verifies that a failed staging write leaves the previous bytes usable and cleans up its temporary file. Repeated atomic replacement passed on this Windows filesystem. The unsupported-atomic-move branch is guarded conservatively but was not forced in tests. Fresh backend sessions verify persistence independently of the current model; actual GUI/process-restart acceptance remains pending.
+
+Only Class and Sequence UML sources/previews changed to reflect accessory snapshots, decorated view layers and repository/session APIs. Rendered with the existing PlantUML tool and visually inspected PNG previews. No build dependency, gameplay rule or other diagram changed. All seven patterns now have backend implementations; Step 8 integrates the gameplay UI. Full test output is in ignored `target/step7-test.log` and Surefire reports in `target/surefire-reports/`.
